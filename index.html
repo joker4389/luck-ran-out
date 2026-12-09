@@ -26,7 +26,7 @@
       <div class="wrap hero-inner">
         <div>
           <div class="hero-badges">
-            <span class="pill gold"><span class="dot" style="background:var(--gold-bright)"></span>Phiên bản mới nhất: v0.7.1</span>
+            <span class="pill gold" id="hero-latest-badge"><span class="dot" style="background:var(--gold-bright)"></span>Phiên bản mới nhất: v0.8.0</span>
             <span class="pill">Windows Desktop Portable</span>
             <span class="pill">Rust + Tauri</span>
           </div>
@@ -37,15 +37,15 @@
             không cần cài đặt.
           </p>
           <div class="hero-cta">
-            <a class="btn btn-gold" href="https://github.com/joker4389/luck-ran-out/releases/download/v0.7.1/LuckRanOut.exe">
+            <a class="btn btn-gold" id="hero-download-btn" href="https://github.com/joker4389/luck-ran-out/releases/download/v0.8.0/LuckRanOut.exe">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
-              Tải LuckRanOut.exe (v0.7.1)
+              Tải LuckRanOut.exe (v0.8.0)
             </a>
             <a class="btn btn-ghost" href="https://github.com/joker4389/luck-ran-out/releases" target="_blank" rel="noopener">Xem trên GitHub</a>
           </div>
           <div class="hero-meta">
-            <span>Dung lượng <b>15.2 MB</b></span>
-            <span>Phát hành <b>9/12/2026</b></span>
+            <span>Dung lượng <b id="hero-latest-size">15.2 MB</b></span>
+            <span>Phát hành <b id="hero-latest-date">9/12/2026</b></span>
             <span>Chạy trực tiếp, <b>không cài đặt</b></span>
           </div>
         </div>
@@ -101,7 +101,7 @@
       <div class="stats" role="list" aria-label="Số liệu nổi bật">
         <div class="stat" role="listitem"><div class="num">7<em>.</em></div><div class="lbl">Bộ môn cờ trong một ứng dụng</div></div>
         <div class="stat" role="listitem"><div class="num">1 file</div><div class="lbl">Portable .exe — mở là chơi</div></div>
-        <div class="stat" role="listitem"><div class="num">15.2<em> MB</em></div><div class="lbl">Dung lượng bản v0.7.1</div></div>
+        <div class="stat" role="listitem"><div class="num" id="stat-latest-size">15.2<em> MB</em></div><div class="lbl" id="stat-latest-ver">Dung lượng bản v0.8.0</div></div>
         <div class="stat" role="listitem"><div class="num">PvP <em>1vs1</em></div><div class="lbl">Đấu trực tuyến + sảnh giao lưu</div></div>
       </div>
 
@@ -236,18 +236,43 @@
         <div class="rel-list">
           <article class="rel latest">
             <div class="rel-head">
-              <span class="rel-ver mono">v0.7.1</span>
+              <span class="rel-ver mono">v0.8.0</span>
               <span class="rel-badge">Mới nhất</span>
               <span class="rel-date">Phát hành 9/12/2026</span>
             </div>
-            <p class="rel-name">Bản cập nhật mới nhất của Luck Ran Out trên GitHub Releases.</p>
+            <p class="rel-name">Luck Ran Out v0.8.0 — Full PvP 7/7 game, Khán giả Spectate &amp; Thách đấu trực tiếp</p>
             <div class="rel-facts">
               <span>File <b class="mono">LuckRanOut.exe</b></span>
               <span>Dung lượng <b>15.2 MB</b></span>
               <span>Lượt tải <b>0</b></span>
             </div>
             <div class="rel-actions">
-              <a class="btn-dl-sm solid" href="https://github.com/joker4389/luck-ran-out/releases/download/v0.7.1/LuckRanOut.exe">
+              <a class="btn-dl-sm solid" href="https://github.com/joker4389/luck-ran-out/releases/download/v0.8.0/LuckRanOut.exe">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+                Tải (15.2 MB)
+              </a>
+              <a class="rel-link" href="https://github.com/joker4389/luck-ran-out/releases/tag/v0.8.0" target="_blank" rel="noopener">Chi tiết bản phát hành</a>
+            </div>
+            <div class="sha">
+              <span><b>SHA-256</b></span>
+              <code>39f4fff58f0b44181a902bf2ca2edeec0d5275cd539b2dd98b3f4cd9101fae2f</code>
+              <button class="copy-btn" type="button" data-copy="39f4fff58f0b44181a902bf2ca2edeec0d5275cd539b2dd98b3f4cd9101fae2f">Sao chép</button>
+            </div>
+          </article>
+
+          <article class="rel">
+            <div class="rel-head">
+              <span class="rel-ver mono">v0.7.1</span>
+              <span class="rel-date">Phát hành 9/12/2026</span>
+            </div>
+            <p class="rel-name">Bản cập nhật thông báo Update tự động của Luck Ran Out.</p>
+            <div class="rel-facts">
+              <span>File <b class="mono">LuckRanOut.exe</b></span>
+              <span>Dung lượng <b>15.2 MB</b></span>
+              <span>Lượt tải <b>0</b></span>
+            </div>
+            <div class="rel-actions">
+              <a class="btn-dl-sm" href="https://github.com/joker4389/luck-ran-out/releases/download/v0.7.1/LuckRanOut.exe">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
                 Tải (15.2 MB)
               </a>
@@ -320,6 +345,7 @@
     </footer>
 
     <script src="assets/js/games-filter.js"></script>
+    <script src="assets/js/releases-live.js"></script>
     <script src="assets/js/copy-hash.js"></script>
   </body>
 </html>
