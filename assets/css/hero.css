@@ -1,0 +1,55 @@
+/* hero.css — hero banner: badges, headline, CTAs, board artwork */
+
+.hero {
+  background:
+    linear-gradient(var(--hero-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hero-line) 1px, transparent 1px),
+    var(--hero-bg);
+  background-size: 44px 44px, 44px 44px, auto;
+  color: var(--hero-ink);
+  border-bottom: 1px solid var(--hero-line);
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 48px;
+  align-items: center;
+  padding: 64px 0 56px;
+}
+.hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12px; font-weight: 700; letter-spacing: .02em;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--hero-line); color: var(--hero-muted);
+  background: rgba(255, 255, 255, .03);
+}
+.pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald-bright); }
+.pill.gold { color: var(--gold-bright); border-color: rgba(245, 184, 61, .45); background: var(--gold-soft); }
+h1 {
+  font-size: clamp(44px, 7vw, 76px);
+  line-height: 1.02; font-weight: 900; letter-spacing: -.02em;
+  margin: 0 0 18px; color: #fff;
+}
+h1 .out { color: var(--gold-bright); }
+.hero-sub { color: var(--hero-muted); font-size: clamp(15px, 2vw, 17.5px); max-width: 54ch; margin: 0 0 30px; }
+.hero-sub strong { color: var(--hero-ink); font-weight: 700; }
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  text-decoration: none; font-weight: 800; border-radius: 14px;
+  padding: 12px 22px; font-size: 15px; min-height: 52px;
+  transition: transform .15s ease, filter .15s ease, background .15s ease, border-color .15s ease;
+}
+.btn svg { flex: none; }
+.btn-gold { background: var(--gold-bright); color: var(--gold-ink); box-shadow: 0 12px 30px rgba(245, 184, 61, .28); }
+.btn-gold:hover { filter: brightness(1.07); transform: translateY(-2px); }
+.btn-ghost { border: 1px solid var(--hero-line); color: var(--hero-ink); background: rgba(255, 255, 255, .03); }
+.btn-ghost:hover { border-color: var(--faint); transform: translateY(-2px); }
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 26px;
+  font-size: 13px; color: var(--hero-muted);
+}
+.hero-meta b { color: var(--hero-ink); font-weight: 700; }
+.hero-art { display: flex; justify-content: center; }
+.hero-art svg { width: 100%; max-width: 380px; height: auto; filter: drop-shadow(0 24px 40px rgba(0, 0, 0, .45)); }

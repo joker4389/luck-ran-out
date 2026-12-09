@@ -1,0 +1,26 @@
+/* responsive.css — breakpoints and reduced-motion rules (loaded last) */
+
+@media (max-width: 860px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 36px; padding: 48px 0 64px; }
+  .hero-art { order: -1; }
+  .hero-art svg { max-width: 300px; }
+  .games { grid-template-columns: repeat(2, 1fr); }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(3) { border-left: none; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .rel { grid-template-columns: 1fr; }
+  .rel-actions { grid-column: 1; grid-row: auto; flex-direction: row; align-items: center; flex-wrap: wrap; }
+  .priv-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .games, .feats, .steps { grid-template-columns: 1fr; }
+  .btn { width: 100%; }
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .rel-actions { flex-direction: column; align-items: stretch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

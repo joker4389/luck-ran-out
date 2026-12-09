@@ -1,0 +1,72 @@
+/* base.css — design tokens (light/dark), resets, shared layout primitives */
+
+button, [role="button"], select, summary, a.btn, a.chip { min-height: 2.25rem; }
+body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+:root {
+  --bg: #f3f5f8;
+  --bg-deep: #e9edf3;
+  --surface: #ffffff;
+  --surface-2: #eef1f6;
+  --ink: #141a26;
+  --muted: #5b6a80;
+  --faint: #8593a8;
+  --line: #d8dfea;
+  --line-strong: #c2cddc;
+  --gold: #b97d0a;
+  --gold-bright: #f5b83d;
+  --gold-ink: #1c1503;
+  --gold-soft: rgba(245, 184, 61, .14);
+  --emerald: #0c8a5f;
+  --emerald-bright: #10b981;
+  --emerald-soft: rgba(16, 185, 129, .12);
+  --board: #1a2233;
+  --board-line: #39445e;
+  --hero-bg: #0d1119;
+  --hero-ink: #f2f5fa;
+  --hero-muted: #a5b1c4;
+  --hero-line: #26314a;
+  --shadow: 0 18px 44px rgba(20, 30, 52, .10);
+  --radius: 18px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0d13;
+    --bg-deep: #07090d;
+    --surface: #11151f;
+    --surface-2: #171d2b;
+    --ink: #edf1f7;
+    --muted: #9aa7ba;
+    --faint: #6d7b92;
+    --line: #232c3f;
+    --line-strong: #2f3a52;
+    --gold: #f5b83d;
+    --gold-soft: rgba(245, 184, 61, .12);
+    --emerald: #34d399;
+    --emerald-soft: rgba(52, 211, 153, .10);
+    --board: #151c2c;
+    --board-line: #333f5c;
+    --hero-bg: #0d1119;
+    --shadow: 0 18px 44px rgba(0, 0, 0, .42);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+a { color: var(--emerald); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+section.block { padding: 64px 0 8px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 800; letter-spacing: -.015em; margin: 0; }
+.sec-sub { color: var(--muted); font-size: 14.5px; max-width: 62ch; margin: 6px 0 0; }

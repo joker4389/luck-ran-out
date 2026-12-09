@@ -1,0 +1,13 @@
+/* stats.css — highlight numbers strip under the hero */
+
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); box-shadow: var(--shadow);
+  margin-top: -34px; position: relative; z-index: 2; overflow: hidden;
+}
+.stat { padding: 20px 22px; }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat .num { font-size: 30px; font-weight: 900; letter-spacing: -.02em; line-height: 1.1; }
+.stat .num em { font-style: normal; color: var(--gold); }
+.stat .lbl { font-size: 12.5px; color: var(--muted); margin-top: 3px; font-weight: 500; }

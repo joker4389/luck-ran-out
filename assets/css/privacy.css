@@ -1,0 +1,15 @@
+/* privacy.css — privacy card, privacy points grid, footer */
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin-top: 22px; }
+.card p { margin: 0 0 12px; font-size: 14.5px; }
+.card p:last-child { margin-bottom: 0; }
+.card ul { margin: 0 0 12px; padding-left: 20px; font-size: 14.5px; }
+.card li { margin-bottom: 6px; }
+.priv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+.priv-item { background: var(--surface-2); border-radius: 12px; padding: 14px 16px; font-size: 13px; color: var(--muted); }
+.priv-item b { display: block; color: var(--ink); font-size: 13.5px; margin-bottom: 3px; }
+footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 28px 0 36px; }
+.foot-in { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; font-size: 13px; color: var(--muted); }
+.foot-in nav { display: flex; gap: 20px; flex-wrap: wrap; }
+.foot-in a { color: var(--muted); text-decoration: none; font-weight: 600; padding: 6px 2px; display: inline-block; }
+.foot-in a:hover { color: var(--gold); }
