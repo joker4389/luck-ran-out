@@ -17,7 +17,6 @@
     <link rel="stylesheet" href="assets/css/features.css" />
     <link rel="stylesheet" href="assets/css/releases.css" />
     <link rel="stylesheet" href="assets/css/privacy.css" />
-    <link rel="stylesheet" href="assets/css/source.css" />
     <link rel="stylesheet" href="assets/css/responsive.css" />
   </head>
   <body>
@@ -289,43 +288,6 @@
         <p class="snapshot-note">Số liệu phiên bản, dung lượng và lượt tải lấy từ GitHub Releases của dự án, cập nhật ngày 9/12/2026. Đối chiếu SHA-256 sau khi tải để chắc chắn file nguyên vẹn.</p>
       </section>
 
-      <!-- ================= SOURCE ================= -->
-      <section class="block" id="source">
-        <h2>Mã nguồn trang — tách nhiều file</h2>
-        <p class="sec-sub">Trang này không phải một file HTML duy nhất: phần hiển thị tách thành <strong>1 file HTML, 9 file CSS và 2 file JS</strong> riêng trong thư mục <span class="mono">assets/</span>. Tải gói ZIP bên dưới để lấy trọn bộ source về máy, giải nén là có đủ cây thư mục như dưới.</p>
-        <div class="src-grid">
-          <pre class="src-tree" aria-label="Cây thư mục mã nguồn của trang">luck-ran-out/
-├─ <span class="dir">index.html</span>          <span class="cmt"># khung trang, chia theo section</span>
-└─ <span class="dir">assets/</span>
-   ├─ <span class="dir">css/</span>
-   │  ├─ base.css        <span class="cmt"># biến màu, layout chung</span>
-   │  ├─ hero.css        <span class="cmt"># banner đầu trang</span>
-   │  ├─ stats.css       <span class="cmt"># hàng số liệu</span>
-   │  ├─ games.css       <span class="cmt"># lưới 7 bộ môn + bộ lọc</span>
-   │  ├─ features.css    <span class="cmt"># tính năng + 3 bước</span>
-   │  ├─ releases.css    <span class="cmt"># danh sách phiên bản</span>
-   │  ├─ privacy.css     <span class="cmt"># bảo mật + chân trang</span>
-   │  ├─ source.css      <span class="cmt"># mục mã nguồn này</span>
-   │  └─ responsive.css  <span class="cmt"># mobile + giảm chuyển động</span>
-   └─ <span class="dir">js/</span>
-      ├─ games-filter.js <span class="cmt"># lọc bộ môn PvP / bài học</span>
-      └─ copy-hash.js    <span class="cmt"># nút sao chép SHA-256</span></pre>
-          <div class="src-side">
-            <p>Bản xem trước trên Muse đóng gói toàn bộ thành 1 file để hiển thị cho gọn — còn <strong>source gốc vẫn là nhiều file riêng</strong> như cây thư mục bên cạnh. Gói ZIP chứa đúng các file đó, giữ nguyên đường dẫn <span class="mono">assets/css</span> và <span class="mono">assets/js</span>, mở <span class="mono">index.html</span> trong gói là xem được trang.</p>
-            <div class="src-counts">
-              <span class="src-count"><b>1</b> file HTML</span>
-              <span class="src-count"><b>9</b> file CSS</span>
-              <span class="src-count"><b>2</b> file JS</span>
-              <span class="src-count"><b>12</b> file tổng cộng</span>
-            </div>
-            <a class="btn-src" href="assets/downloads/luck-ran-out-source.zip" download>
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
-              Tải source (.zip) — 12 file
-            </a>
-          </div>
-        </div>
-      </section>
-
       <!-- ================= PRIVACY ================= -->
       <section class="block" id="privacy">
         <h2>Chính sách bảo mật</h2>
@@ -351,7 +313,6 @@
         <nav aria-label="Liên kết cuối trang">
           <a href="#games">Bộ môn cờ</a>
           <a href="#releases">Phiên bản</a>
-          <a href="#source">Mã nguồn</a>
           <a href="#privacy">Bảo mật</a>
           <a href="https://github.com/joker4389/luck-ran-out" target="_blank" rel="noopener">GitHub</a>
         </nav>
