@@ -3,27 +3,138 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Luck Ran Out — AI Game Hub</title>
+  <title>Luck Ran Out — AI Game Hub (Tải Xuống)</title>
   <style>
-    body { font-family: Segoe UI, system-ui, sans-serif; background: #0d1017; color: #f1f5f9; max-width: 760px; margin: 48px auto; padding: 0 20px; line-height: 1.65; }
-    h1 { color: #f59e0b; }
-    h2 { color: #34d399; margin-top: 32px; }
-    .card { background: #141923; border: 1px solid #2a3448; border-radius: 12px; padding: 20px 24px; margin-top: 16px; }
+    :root { --bg:#0d1017; --card:#141923; --card2:#1c2331; --border:#2a3448; --text:#f1f5f9; --muted:#94a3b8; --amber:#f59e0b; --emerald:#10b981; }
+    * { box-sizing: border-box; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); max-width: 860px; margin: 0 auto; padding: 40px 20px 64px; line-height: 1.6; }
+    .hero { text-align: center; padding: 28px 20px 32px; border-radius: 18px; background: linear-gradient(135deg, rgba(245,158,11,.14), rgba(16,185,129,.10)); border: 1px solid rgba(245,158,11,.35); }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(245,158,11,.18); color: #fde68a; border: 1px solid rgba(245,158,11,.4); }
+    h1 { margin: 12px 0 8px; font-size: 34px; color: #fff; }
+    .sub { color: var(--muted); max-width: 620px; margin: 0 auto 22px; font-size: 15px; }
+    .btn-dl { display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border-radius: 12px; background: linear-gradient(90deg, #f59e0b, #ea580c); color: #fff; font-weight: 800; font-size: 15px; text-decoration: none; box-shadow: 0 8px 24px rgba(245,158,11,.28); transition: transform .15s; }
+    .btn-dl:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .dl-meta { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+    h2 { color: #34d399; margin: 36px 0 12px; font-size: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; }
+    .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+    .game-pill { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; }
+    .game-pill strong { display: block; color: #fde68a; margin-bottom: 2px; }
+    .rel-item { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.07); flex-wrap: wrap; }
+    .rel-item:last-child { border-bottom: none; }
+    .rel-ver { font-weight: 800; color: #fbbf24; font-size: 15px; }
+    .rel-date { font-size: 12px; color: var(--muted); margin-left: 8px; }
+    .rel-notes { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .btn-sm { padding: 7px 14px; border-radius: 8px; background: rgba(16,185,129,.16); border: 1px solid rgba(16,185,129,.45); color: #34d399; text-decoration: none; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .btn-sm:hover { background: rgba(16,185,129,.26); }
+    footer { text-align: center; margin-top: 40px; font-size: 12.5px; color: var(--muted); }
     a { color: #38bdf8; }
   </style>
 </head>
 <body>
-  <h1>Luck Ran Out — AI Game Hub</h1>
-  <p>Ứng dụng Desktop Portable chơi & học 7 bộ môn cờ chiến thuật (Cờ Vây, Cờ Vua, Cờ Tướng, Cờ Caro, Cờ Tướng Mù, Cờ Lật Othello, Cờ Đam Checkers) cùng AI Sensei và đấu PvP 1vs1 trực tuyến.</p>
+  <section class="hero">
+    <span class="badge" id="latest-badge">Windows Desktop Portable · Rust + Tauri</span>
+    <h1>Luck Ran Out</h1>
+    <p class="sub">
+      Nền tảng học và chơi 7 bộ môn cờ chiến thuật cùng AI Sensei, Xếp hạng kỳ thủ, Sảnh Online & Đấu PvP 1vs1 trực tuyến — chạy 1 file <code>.exe</code> duy nhất, không cần cài đặt.
+    </p>
+    <a class="btn-dl" id="latest-btn" href="#">⬇ Tải xuống LuckRanOut.exe</a>
+    <div class="dl-meta" id="latest-meta">Đang kiểm tra phiên bản mới nhất...</div>
+  </section>
 
-  <div class="card" id="privacy">
-    <h2>Chính Sách Bảo Mật (Privacy Policy)</h2>
+  <h2>7 Bộ Môn Cờ Tích Hợp</h2>
+  <div class="games-grid">
+    <div class="game-pill"><strong>1. Cờ Vây (Go / Baduk)</strong>19×19, 13×13, 9×9 + 6 bài học</div>
+    <div class="game-pill"><strong>2. Cờ Vua (Chess)</strong>Luật FIDE + PvP 1vs1 Online</div>
+    <div class="game-pill"><strong>3. Cờ Tướng (Xiangqi)</strong>Bàn 9×10 chuẩn + 6 bài sát cục</div>
+    <div class="game-pill"><strong>4. Cờ Caro (Gomoku)</strong>15×15 · Đồng hồ 1p + PvP 1vs1</div>
+    <div class="game-pill"><strong>5. Cờ Tướng Mù (Cờ Úp)</strong>15 quân úp xáo ngẫu nhiên</div>
+    <div class="game-pill"><strong>6. Cờ Lật (Othello)</strong>8×8 · Alpha-Beta + PvP 1vs1</div>
+    <div class="game-pill"><strong>7. Cờ Đam (Checkers)</strong>Multi-Jump · Phong Vua + PvP</div>
+  </div>
+
+  <h2>Các Phiên Bản Phát Hành (Releases)</h2>
+  <div class="card" id="release-list">
+    <div style="color:#94a3b8;font-size:13.5px;">Đang tải danh sách phiên bản từ GitHub Releases...</div>
+  </div>
+
+  <h2 id="privacy">Chính Sách Bảo Mật (Privacy Policy)</h2>
+  <div class="card">
     <p><strong>Luck Ran Out</strong> sử dụng đăng nhập Google (Gmail) thông qua Supabase Auth để:</p>
     <ul>
-      <li>Hiển thị tên, ảnh đại diện (Avatar) và đồng bộ điểm số, hạng, lịch sử ván đấu của bạn giữa các thiết bị.</li>
+      <li>Hiển thị tên, ảnh đại diện (Avatar) và đồng bộ điểm số, danh hiệu, lịch sử ván đấu giữa các thiết bị.</li>
       <li>Hỗ trợ Sảnh Giao Lưu Online, Chat và Đấu PvP 1vs1.</li>
     </ul>
-    <p>Chúng tôi <strong>không</strong> chia sẻ hay bán dữ liệu cá nhân cho bên thứ ba. Thông tin đăng nhập lưu cục bộ được mã hóa AES-256-GCM + RSA-2048. Bạn có thể đăng xuất hoặc yêu cầu xóa dữ liệu bất cứ lúc nào.</p>
+    <p>Chúng tôi <strong>không</strong> chia sẻ hay bán dữ liệu cá nhân cho bên thứ ba. Dữ liệu cục bộ được mã hóa AES-256-GCM + RSA-2048 thành file <code>.dat</code>. Bạn có thể đăng xuất hoặc yêu cầu xóa dữ liệu bất cứ lúc nào.</p>
   </div>
+
+  <footer>Luck Ran Out — AI Game Hub · Powered by Rust, Tauri &amp; Supabase</footer>
+
+  <script>
+    const GITHUB_USER = "joker4389"; // <-- Đổi thành username GitHub của bạn
+    const GITHUB_REPO = "luck-ran-out";
+    const RELEASES_PAGE = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases`;
+
+    const latestBtn = document.getElementById("latest-btn");
+    const latestMeta = document.getElementById("latest-meta");
+    const latestBadge = document.getElementById("latest-badge");
+    const listEl = document.getElementById("release-list");
+    latestBtn.href = RELEASES_PAGE;
+
+    function fmtSize(bytes) {
+      return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+    }
+
+    fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/releases`)
+      .then((r) => r.json())
+      .then((releases) => {
+        if (!Array.isArray(releases) || releases.length === 0) {
+          latestMeta.textContent = "Chưa có bản phát hành nào trên GitHub Releases.";
+          listEl.innerHTML = `<div style="color:#94a3b8;font-size:13.5px;">Chưa có file tải lên. Truy cập <a href="${RELEASES_PAGE}">GitHub Releases</a> để tải.</div>`;
+          return;
+        }
+
+        const latest = releases[0];
+        const latestAsset =
+          latest.assets.find((a) => a.name.endsWith(".exe") || a.name.endsWith(".zip")) ||
+          latest.assets[0];
+
+        latestBadge.textContent = `Phiên bản mới nhất: ${latest.tag_name} · Windows Portable`;
+        if (latestAsset) {
+          latestBtn.href = latestAsset.browser_download_url;
+          latestBtn.textContent = `⬇ Tải ${latestAsset.name} (${latest.tag_name})`;
+          latestMeta.textContent = `Dung lượng: ${fmtSize(latestAsset.size)} · Lượt tải: ${latestAsset.download_count} · Phát hành: ${new Date(latest.published_at).toLocaleDateString("vi-VN")}`;
+        } else {
+          latestBtn.href = latest.html_url;
+          latestBtn.textContent = `⬇ Xem bản ${latest.tag_name}`;
+          latestMeta.textContent = `Phát hành: ${new Date(latest.published_at).toLocaleDateString("vi-VN")}`;
+        }
+
+        listEl.innerHTML = releases
+          .map((rel) => {
+            const asset =
+              rel.assets.find((a) => a.name.endsWith(".exe") || a.name.endsWith(".zip")) ||
+              rel.assets[0];
+            const dlUrl = asset ? asset.browser_download_url : rel.html_url;
+            const dlLabel = asset ? `⬇ Tải (${fmtSize(asset.size)})` : "Xem chi tiết";
+            const date = new Date(rel.published_at).toLocaleDateString("vi-VN");
+            const note = (rel.name || rel.tag_name).replace(/</g, "&lt;");
+            return `
+              <div class="rel-item">
+                <div>
+                  <span class="rel-ver">${rel.tag_name}</span>
+                  <span class="rel-date">${date}</span>
+                  <div class="rel-notes">${note}</div>
+                </div>
+                <a class="btn-sm" href="${dlUrl}">${dlLabel}</a>
+              </div>`;
+          })
+          .join("");
+      })
+      .catch(() => {
+        latestMeta.textContent = "Bấm vào nút trên để mở trang tải GitHub Releases.";
+        listEl.innerHTML = `<a href="${RELEASES_PAGE}">Mở trang GitHub Releases</a>`;
+      });
+  </script>
 </body>
 </html>
