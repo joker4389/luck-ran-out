@@ -1,6 +1,6 @@
 // releases-live.js — Tự động đồng bộ phiên bản mới nhất & đa nền tảng từ GitHub Releases API
 (function () {
-  var API_URL = "https://api.github.com/repos/joker4389/luck-ran-out/releases?per_page=1";
+  var API_URL = "https://api.github.com/repos/joker4389/luck-ran-out/releases?per_page=30";
   var DL_ICON =
     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>';
   var HERO_DL_ICON =
@@ -73,6 +73,27 @@
       var latestVer = latest.tag_name || "";
       var latestSize = latestAsset ? fmtMb(latestAsset.size) : "";
       var latestDate = fmtDate(latest.published_at);
+
+      // Sum downloads across all releases & all platforms
+      var totalAllDownloads = 0;
+      for (var rIdx = 0; rIdx < releases.length; rIdx++) {
+        var relAssets = Array.isArray(releases[rIdx].assets)
+          ? releases[rIdx].assets
+          : [];
+        for (var aIdx = 0; aIdx < relAssets.length; aIdx++) {
+          totalAllDownloads += Number(relAssets[aIdx].download_count || 0);
+        }
+      }
+
+      var statDlEl = document.getElementById("stat-total-downloads");
+      if (statDlEl) {
+        statDlEl.textContent = totalAllDownloads.toLocaleString("vi-VN");
+      }
+      var heroDlCountEl = document.getElementById("hero-total-downloads");
+      if (heroDlCountEl) {
+        heroDlCountEl.textContent =
+          totalAllDownloads.toLocaleString("vi-VN") + " lượt";
+      }
 
       // 1. Update Hero badge, download CTA & multi-platform links
       var badgeEl = document.getElementById("hero-latest-badge");

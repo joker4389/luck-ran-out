@@ -28,7 +28,7 @@
           <div class="hero-badges">
             <span class="pill gold" id="hero-latest-badge"><span class="dot" style="background:var(--gold-bright)"></span>Phiên bản mới nhất: v0.13.0</span>
             <span class="pill">17 Trò chơi tích hợp</span>
-            <span class="pill">Windows · macOS · Linux · Rust + Tauri</span>
+            <span class="pill" id="hero-online-pill"><span class="dot"></span><b id="live-online-count" style="color:var(--hero-ink)">1</b>&nbsp;đang truy cập</span>
           </div>
           <h1>Luck Ran<br /><span class="out">Out</span> — hết may<br />thì đấu trí.</h1>
           <p class="hero-sub">
@@ -55,7 +55,7 @@
           <div class="hero-meta">
             <span>Windows <b id="hero-latest-size">8.3 MB</b></span>
             <span>Phát hành <b id="hero-latest-date">14/12/2026</b></span>
-            <span>Hỗ trợ <b>Windows · macOS · Linux</b></span>
+            <span>Tổng tải <b id="hero-total-downloads">—</b></span>
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -110,8 +110,8 @@
       <div class="stats" role="list" aria-label="Số liệu nổi bật">
         <div class="stat" role="listitem"><div class="num">17</div><div class="lbl">Trò chơi cờ, trí tuệ, dân gian &amp; Ma Sói trong 1 app</div></div>
         <div class="stat" role="listitem"><div class="num">3 OS</div><div class="lbl">Windows Portable · macOS (.dmg) · Linux</div></div>
-        <div class="stat" role="listitem"><div class="num" id="stat-latest-size">8.3<em> MB</em></div><div class="lbl" id="stat-latest-ver">Bản Windows v0.13.0 siêu gọn</div></div>
-        <div class="stat" role="listitem"><div class="num">PvP &amp; Mic</div><div class="lbl">Đấu 1vs1, Ma Sói Online &amp; Voice Chat WebRTC</div></div>
+        <div class="stat" role="listitem"><div class="num" id="stat-total-downloads">—</div><div class="lbl">Tổng lượt tải toàn bộ nền tảng</div></div>
+        <div class="stat" role="listitem"><div class="num"><span id="stat-online-now">1</span><em> live</em></div><div class="lbl">Người đang truy cập trang trực tuyến</div></div>
       </div>
 
       <!-- ================= GAMES ================= -->
@@ -400,18 +400,28 @@
 
     <footer>
       <div class="wrap foot-in">
-        <span>Luck Ran Out — AI Game Hub · Powered by Rust, Tauri &amp; Supabase</span>
+        <div class="foot-brand">
+          <div class="foot-title">Luck Ran Out — AI Game Hub</div>
+          <div class="foot-credits">
+            <span>Ý tưởng &amp; Tác giả: <b>Bảo Nam (Troy)</b></span>
+            <span>Copyright &copy; 2026 <b>Bp-Solution</b>. All rights reserved.</span>
+          </div>
+          <div class="foot-license">
+            AI License &amp; Credits: Đồng phát triển cùng AI (Google Gemini / Antigravity) ·
+            Phát hành miễn phí cho mục đích giải trí phi thương mại · Built with Rust, Tauri &amp; Supabase.
+          </div>
+        </div>
         <nav aria-label="Liên kết cuối trang">
-          <a href="#games">Bộ môn cờ</a>
-          <a href="#releases">Phiên bản</a>
+          <a href="#games">Trò chơi</a>
+          <a href="#releases">Phiên bản mới nhất</a>
           <a href="#privacy">Bảo mật</a>
-          <a href="https://github.com/joker4389/luck-ran-out" target="_blank" rel="noopener">GitHub</a>
         </nav>
       </div>
     </footer>
 
     <script src="assets/js/games-filter.js"></script>
     <script src="assets/js/releases-live.js"></script>
+    <script src="assets/js/page-analytics.js"></script>
     <script src="assets/js/copy-hash.js"></script>
   </body>
 </html>
