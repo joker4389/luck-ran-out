@@ -1,6 +1,6 @@
 // releases-live.js — Tự động đồng bộ phiên bản mới nhất & đa nền tảng từ GitHub Releases API
 (function () {
-  var API_URL = "https://api.github.com/repos/joker4389/luck-ran-out/releases?per_page=10";
+  var API_URL = "https://api.github.com/repos/joker4389/luck-ran-out/releases?per_page=1";
   var DL_ICON =
     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>';
   var HERO_DL_ICON =
@@ -109,11 +109,12 @@
         statVer.textContent = "Bản Windows " + latestVer + " siêu gọn";
       }
 
-      // 2. Render live Releases list
+      // 2. Render ONLY the single latest release
       var listEl = document.querySelector("#releases .rel-list");
       if (!listEl) return;
 
       listEl.innerHTML = releases
+        .slice(0, 1)
         .map(function (rel, idx) {
           var isLatest = idx === 0;
           var cat = categorizeAssets(rel);
