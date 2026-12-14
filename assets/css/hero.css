@@ -2,12 +2,13 @@
 
 .hero {
   background:
+    radial-gradient(ellipse 720px 420px at 78% 28%, rgba(245, 184, 61, .09), transparent 70%),
     linear-gradient(var(--hero-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--hero-line) 1px, transparent 1px),
     var(--hero-bg);
-  background-size: 44px 44px, 44px 44px, auto;
+  background-size: 100% 100%, 44px 44px, 44px 44px, auto;
   color: var(--hero-ink);
-  border-bottom: 1px solid var(--hero-line);
+  border-bottom: 1px solid rgba(38, 49, 74, .65);
 }
 .hero-inner {
   display: grid;
