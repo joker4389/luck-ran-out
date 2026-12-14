@@ -1,97 +1,62 @@
 # Luck Ran Out — AI Game Hub
 
-Trang giới thiệu và tải xuống **Luck Ran Out**, ứng dụng Windows portable tích hợp 7 bộ môn cờ chiến thuật, AI Sensei, xếp hạng kỳ thủ, sảnh online và đấu PvP 1vs1.
+Trang giới thiệu và tải xuống chính thức của **Luck Ran Out**, ứng dụng giải trí & đấu trí đa nền tảng (**Windows · macOS · Linux**) tích hợp **17 trò chơi chuẩn luật quốc tế**, lõi AI Rust tốc độ cao, Sảnh Online PvP 1vs1 và Ma Sói Online có Voice Chat.
 
-- Trang hiện tại: https://joker4389.github.io/luck-ran-out/
-- Bản tải mới nhất trong source redesign: `v0.7.1`
-- Nền tảng: Windows Portable
-- Công nghệ ứng dụng: Rust + Tauri + Supabase
+- **Trang tải chính thức:** https://joker4389.github.io/luck-ran-out/
+- **Phiên bản mới nhất:** `v0.13.0`
+- **Nền tảng hỗ trợ:** Windows Portable (`.exe`) · macOS Apple Silicon & Intel (`.dmg`) · Linux (`.AppImage`)
+- **Công nghệ cốt lõi:** Rust + Tauri v2 + React + Supabase
 
-## Tính năng chính
+---
 
-- 7 bộ môn: Cờ Vây, Cờ Vua, Cờ Tướng, Cờ Caro, Cờ Tướng Mù, Cờ Lật và Cờ Đam.
-- Luyện tập cùng AI Sensei.
-- Xếp hạng kỳ thủ, đồng bộ điểm số, danh hiệu và lịch sử ván đấu.
-- Sảnh giao lưu online, chat và đấu PvP 1vs1.
-- Chạy bằng một file `.exe`, không cần cài đặt.
-- Giao diện sáng/tối và hiển thị tốt trên điện thoại.
+## 17 Trò Chơi Tích Hợp
 
-## Cấu trúc source
+### Cờ Chiến Thuật (8 bộ môn — AI Cao Thủ & PvP 1vs1)
+1. **Cờ Vây (Go / Baduk)** — 9×9, 13×13, 19×19 + 6 bài học nhập môn & AI Sensei
+2. **Cờ Vua (Chess)** — Luật FIDE chuẩn quốc tế + Bộ quân cờ Gothic 3D AI
+3. **Cờ Tướng (Xiangqi)** — Bàn 9×10 chạm khắc 3D + 6 bài sát cục & PvP 1vs1
+4. **Cờ Caro (Gomoku)** — Bàn 15×15 / 19×19, lõi Rust Tactical & PvP 1vs1
+5. **Cờ Tướng Mù / Cờ Úp** — 15 quân úp ấn triện 3D lật bài, AI không gian lận
+6. **Cờ Lật (Othello / Reversi)** — Lật quân 3D Domino theo sóng + Alpha-Beta AI
+7. **Cờ Đam (Checkers / Draughts)** — Nhảy ăn liên hoàn Multi-Jump & Phong Vua
+8. **Cờ Thú (Dou Shou Qi)** — Chuột ăn Voi, Hổ/Sư tử nhảy sông, Bẫy & Hang
 
-```text
-.
-├── README.md
-├── index.html
-└── assets/
-    ├── css/
-    │   ├── base.css
-    │   ├── hero.css
-    │   ├── stats.css
-    │   ├── games.css
-    │   ├── features.css
-    │   ├── releases.css
-    │   ├── privacy.css
-    │   ├── source.css
-    │   └── responsive.css
-    ├── js/
-    │   ├── games-filter.js
-    │   └── copy-hash.js
-    └── downloads/
-        └── luck-ran-out-source.zip
-```
+### Trí Tuệ / Puzzle (5 bộ môn)
+9. **Sudoku 9×9** — 4 cấp độ duy nhất 1 lời giải, ghi chú nháp
+10. **Dò Mìn (Minesweeper)** — 3 cấp độ vừa khít màn hình, an toàn nước đầu
+11. **2048** — Cổ điển 4×4 & Vô cực 5×5 lưu kỷ lục
+12. **Xếp Kim Cương Saga (Match-3)** — Màn vô cực, địa hình khuyết, băng 2 lớp & combo đặc biệt
+13. **Klondike Solitaire** — Rút 1/3 lá, hoàn tác & tự động thu bài
 
-`index.html` chỉ chứa cấu trúc nội dung. Toàn bộ giao diện được tách theo từng phần trong `assets/css/`, còn hành vi lọc bộ môn và sao chép SHA-256 nằm trong `assets/js/`.
+### Dân Gian & Party (4 bộ môn)
+14. **Cờ Cá Ngựa (Ludo VN)** — Chế độ 1 Xúc xắc (1/6) & 2 Xúc xắc (đổ đôi), xúc xắc 3D quay tròn
+15. **Cờ Tỷ Phú Việt Nam (Monopoly)** — 28 địa danh Việt Nam + xúc xắc 3D
+16. **Ô Ăn Quan Dân Gian** — Rải quân & ăn liên hoàn cùng AI Alpha-Beta
+17. **Ma Sói (Werewolf Online & AI)** — 6–12 người, 9 lá bài Tarot Gothic 3D, chống gian lận RLS & Voice Chat WebRTC
 
-## Chạy thử ở máy local
+---
 
-Có thể mở trực tiếp `index.html`, hoặc chạy một static server đơn giản:
+## Cài Đặt Nhanh
 
-```bash
-python -m http.server 8000
-```
+- **Windows:** Tải file `LuckRanOut.exe` và mở chạy trực tiếp (Portable, không cần cài đặt, tự động cập nhật 1-Click).
+- **macOS (Chip M & Intel):** Tải file `.dmg` tương ứng và kéo vào thư mục `Applications`. Nếu lần đầu mở bị Gatekeeper cảnh báo do ứng dụng chưa ký Apple Developer, mở Terminal chạy:
+  ```bash
+  xattr -cr "/Applications/Luck Ran Out.app"
+  ```
+- **Linux:** Tải file `.AppImage`, cấp quyền thực thi (`chmod +x LuckRanOut-*.AppImage`) và chạy trực tiếp.
 
-Sau đó mở:
+---
 
-```text
-http://localhost:8000
-```
+## Bảo Mật & Quyền Riêng Tư
 
-## Đưa lên GitHub Pages
+- Đăng nhập Google (Gmail) qua Supabase Auth dùng để đồng bộ hồ sơ, điểm số, danh hiệu, giao diện bàn cờ, Bảng Xếp Hạng và vào Sảnh Online.
+- Toàn bộ dữ liệu cục bộ được mã hóa **AES-256-GCM + RSA-2048** thành file `.dat`.
+- **Không** bán hay chia sẻ dữ liệu cá nhân cho bên thứ ba.
 
-1. Giải nén gói source.
-2. Đặt `README.md`, `index.html` và thư mục `assets/` vào thư mục gốc của repository, hoặc vào thư mục `docs/` nếu GitHub Pages đang trỏ tới đó.
-3. Commit và push lên GitHub.
-4. Trong repository, mở **Settings → Pages** và chọn đúng branch/thư mục chứa `index.html`.
-5. Chờ GitHub Pages build xong rồi kiểm tra lại trang và nút tải xuống.
+---
 
-## Cập nhật phiên bản mới
+## Tác Giả, Bản Quyền & Giấy Phép
 
-Dữ liệu release trong bản redesign hiện là snapshot ngày 09/12/2026:
-
-| Phiên bản | Dung lượng | Ngày phát hành |
-| --- | ---: | --- |
-| v0.7.1 | 15.2 MB | 09/12/2026 |
-| v0.7.0 | 15.1 MB | 09/12/2026 |
-
-Khi phát hành bản mới, cần cập nhật đồng bộ:
-
-- Badge phiên bản mới nhất ở hero.
-- Link và nhãn nút tải `LuckRanOut.exe`.
-- Dung lượng, ngày phát hành và SHA-256.
-- Danh sách release ở cuối trang.
-
-Link tải có dạng:
-
-```text
-https://github.com/joker4389/luck-ran-out/releases/download/<tag>/LuckRanOut.exe
-```
-
-## Bảo mật
-
-Luck Ran Out sử dụng đăng nhập Google thông qua Supabase Auth để hiển thị tên, ảnh đại diện, đồng bộ điểm số, danh hiệu, lịch sử ván đấu, đồng thời hỗ trợ sảnh giao lưu, chat và PvP 1vs1.
-
-Ứng dụng không chia sẻ hay bán dữ liệu cá nhân cho bên thứ ba. Dữ liệu cục bộ được mã hóa AES-256-GCM + RSA-2048 thành file `.dat`. Người dùng có thể đăng xuất hoặc yêu cầu xóa dữ liệu bất cứ lúc nào.
-
-## License
-
-Chưa khai báo license cho repository này.
+- **Ý tưởng & Tác giả:** Bảo Nam (Troy)
+- **Bản quyền:** Copyright © 2026 **Bp-Solution**. All rights reserved.
+- **AI License & Credits:** Đồng phát triển cùng AI (Google Gemini / Antigravity) · Phát hành miễn phí cho mục đích giải trí phi thương mại.
