@@ -14,7 +14,7 @@
 }
 
 @media (max-width: 560px) {
-  .games, .feats, .steps { grid-template-columns: 1fr; }
+  .games, .feats, .steps, .roadmap-grid { grid-template-columns: 1fr; }
   .btn { width: 100%; }
   .hero-cta { flex-direction: column; align-items: stretch; }
   .rel-actions { flex-direction: column; align-items: stretch; }

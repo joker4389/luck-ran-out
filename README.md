@@ -36,6 +36,13 @@ Trang giới thiệu và tải xuống chính thức của **Luck Ran Out**, ứ
 
 ---
 
+## Coming Up Next (To-Do)
+
+- **UNO — Đấu Bài 4 Màu Dùng Chip:** Trò chơi bài chiến thuật UNO chuẩn luật quốc tế, sử dụng Chip ảo giải trí để vào bàn, nhận thưởng cùng AI hoặc bạn bè.
+- **Cửa Hàng Mở Khóa Tính Năng & Bộ Bài UNO:** Nâng cấp Cửa Hàng cho phép dùng Chip tích lũy từ chơi game, điểm danh & nhiệm vụ ngày để mua và mở khóa bộ bài UNO cùng các tính năng mở rộng mới.
+
+---
+
 ## Cài Đặt Nhanh
 
 - **Windows:** Tải file `LuckRanOut.exe` và mở chạy trực tiếp (Portable, không cần cài đặt, tự động cập nhật 1-Click).
