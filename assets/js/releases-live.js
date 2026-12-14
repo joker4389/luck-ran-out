@@ -204,9 +204,6 @@
             esc(sizeStr) +
             ")</a>" +
             extraButtons +
-            '<a class="rel-link" href="' +
-            esc(rel.html_url) +
-            '" target="_blank" rel="noopener">Chi tiết</a>' +
             "</div>" +
             shaHtml +
             "</article>"
