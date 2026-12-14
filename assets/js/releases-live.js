@@ -1,4 +1,4 @@
-// releases-live.js — Tự động đồng bộ phiên bản mới nhất & danh sách phát hành từ GitHub Releases API
+// releases-live.js — Tự động đồng bộ phiên bản mới nhất & đa nền tảng từ GitHub Releases API
 (function () {
   var API_URL = "https://api.github.com/repos/joker4389/luck-ran-out/releases?per_page=10";
   var DL_ICON =
@@ -25,21 +25,38 @@
     return d.toLocaleDateString("vi-VN");
   }
 
-  function pickAsset(rel) {
+  function categorizeAssets(rel) {
     var assets = Array.isArray(rel.assets) ? rel.assets : [];
+    var out = { win: null, macArm: null, macIntel: null, linux: null, totalDownloads: 0 };
     for (var i = 0; i < assets.length; i++) {
-      if (/\.exe$/i.test(assets[i].name)) return assets[i];
+      var a = assets[i];
+      var name = String(a.name || "");
+      out.totalDownloads += Number(a.download_count || 0);
+      if (/\.exe$/i.test(name) && !out.win) out.win = a;
+      else if (/\.dmg$/i.test(name)) {
+        if (/(apple-silicon|aarch64|arm64)/i.test(name)) out.macArm = a;
+        else if (/(intel|x64|x86_64)/i.test(name)) out.macIntel = a;
+        else if (!out.macArm) out.macArm = a;
+      } else if (/\.appimage$/i.test(name) && !out.linux) {
+        out.linux = a;
+      }
     }
-    for (var j = 0; j < assets.length; j++) {
-      if (/\.zip$/i.test(assets[j].name)) return assets[j];
-    }
-    return assets[0] || null;
+    if (!out.win && assets.length > 0) out.win = assets[0];
+    return out;
   }
 
   function extractSha256(asset) {
     if (!asset || !asset.digest) return "";
     var m = String(asset.digest).match(/sha256:([a-fA-F0-9]{64})/);
     return m ? m[1].toLowerCase() : "";
+  }
+
+  function updateLink(id, asset, labelPrefix) {
+    var el = document.getElementById(id);
+    if (!el || !asset) return;
+    el.href = asset.browser_download_url;
+    el.textContent = labelPrefix + " (" + fmtMb(asset.size) + ")";
+    el.style.display = "";
   }
 
   fetch(API_URL, { headers: { Accept: "application/vnd.github+json" } })
@@ -51,12 +68,13 @@
       if (!Array.isArray(releases) || releases.length === 0) return;
 
       var latest = releases[0];
-      var latestAsset = pickAsset(latest);
+      var latestAssets = categorizeAssets(latest);
+      var latestAsset = latestAssets.win;
       var latestVer = latest.tag_name || "";
       var latestSize = latestAsset ? fmtMb(latestAsset.size) : "";
       var latestDate = fmtDate(latest.published_at);
 
-      // 1. Update Hero badge, download CTA & meta
+      // 1. Update Hero badge, download CTA & multi-platform links
       var badgeEl = document.getElementById("hero-latest-badge");
       if (badgeEl && latestVer) {
         badgeEl.innerHTML =
@@ -68,8 +86,12 @@
       if (heroBtn && latestAsset) {
         heroBtn.href = latestAsset.browser_download_url;
         heroBtn.innerHTML =
-          HERO_DL_ICON + " Tải " + esc(latestAsset.name) + " (" + esc(latestVer) + ")";
+          HERO_DL_ICON + " Tải Windows " + esc(latestAsset.name) + " (" + esc(latestVer) + ")";
       }
+
+      updateLink("hero-dl-mac-arm", latestAssets.macArm, "macOS Chip M (.dmg)");
+      updateLink("hero-dl-mac-intel", latestAssets.macIntel, "macOS Intel (.dmg)");
+      updateLink("hero-dl-linux", latestAssets.linux, "Linux (.AppImage)");
 
       var heroSize = document.getElementById("hero-latest-size");
       if (heroSize && latestSize) heroSize.textContent = latestSize;
@@ -84,7 +106,7 @@
       }
       var statVer = document.getElementById("stat-latest-ver");
       if (statVer && latestVer) {
-        statVer.textContent = "Dung lượng bản " + latestVer;
+        statVer.textContent = "Bản Windows " + latestVer + " siêu gọn";
       }
 
       // 2. Render live Releases list
@@ -94,23 +116,56 @@
       listEl.innerHTML = releases
         .map(function (rel, idx) {
           var isLatest = idx === 0;
-          var asset = pickAsset(rel);
+          var cat = categorizeAssets(rel);
+          var asset = cat.win;
           var ver = esc(rel.tag_name || "");
           var date = esc(fmtDate(rel.published_at));
           var title = esc(rel.name || "Bản phát hành " + (rel.tag_name || ""));
           var fileName = asset ? esc(asset.name) : "LuckRanOut.exe";
           var sizeStr = asset ? fmtMb(asset.size) : "—";
-          var dlCount = asset ? Number(asset.download_count || 0) : 0;
+          var dlCount = cat.totalDownloads;
           var dlUrl = asset ? asset.browser_download_url : rel.html_url;
           var sha = extractSha256(asset);
 
           var shaHtml = sha
-            ? '<div class="sha"><span><b>SHA-256</b></span><code>' +
+            ? '<div class="sha"><span><b>SHA-256 (Win)</b></span><code>' +
               esc(sha) +
               '</code><button class="copy-btn" type="button" data-copy="' +
               esc(sha) +
               '">Sao chép</button></div>'
             : "";
+
+          var extraButtons = "";
+          if (cat.macArm) {
+            extraButtons +=
+              '<a class="btn-dl-sm" href="' +
+              esc(cat.macArm.browser_download_url) +
+              '">' +
+              DL_ICON +
+              " macOS M (" +
+              esc(fmtMb(cat.macArm.size)) +
+              ")</a>";
+          }
+          if (cat.macIntel) {
+            extraButtons +=
+              '<a class="btn-dl-sm" href="' +
+              esc(cat.macIntel.browser_download_url) +
+              '">' +
+              DL_ICON +
+              " macOS Intel (" +
+              esc(fmtMb(cat.macIntel.size)) +
+              ")</a>";
+          }
+          if (cat.linux) {
+            extraButtons +=
+              '<a class="btn-dl-sm" href="' +
+              esc(cat.linux.browser_download_url) +
+              '">' +
+              DL_ICON +
+              " Linux (" +
+              esc(fmtMb(cat.linux.size)) +
+              ")</a>";
+          }
 
           return (
             '<article class="rel' +
@@ -127,13 +182,13 @@
             title +
             "</p>" +
             '<div class="rel-facts">' +
-            '<span>File <b class="mono">' +
+            '<span>File chính <b class="mono">' +
             fileName +
             "</b></span>" +
-            "<span>Dung lượng <b>" +
+            "<span>Dung lượng Win <b>" +
             esc(sizeStr) +
             "</b></span>" +
-            "<span>Lượt tải <b>" +
+            "<span>Tổng lượt tải <b>" +
             dlCount +
             "</b></span>" +
             "</div>" +
@@ -144,12 +199,13 @@
             esc(dlUrl) +
             '">' +
             DL_ICON +
-            " Tải (" +
+            " Windows (" +
             esc(sizeStr) +
             ")</a>" +
+            extraButtons +
             '<a class="rel-link" href="' +
             esc(rel.html_url) +
-            '" target="_blank" rel="noopener">Chi tiết bản phát hành</a>' +
+            '" target="_blank" rel="noopener">Chi tiết</a>' +
             "</div>" +
             shaHtml +
             "</article>"
@@ -160,7 +216,7 @@
       var noteEl = document.querySelector("#releases .snapshot-note");
       if (noteEl) {
         noteEl.textContent =
-          "Số liệu phiên bản, dung lượng và lượt tải được đồng bộ trực tiếp từ GitHub Releases (" +
+          "Số liệu phiên bản, dung lượng và nút tải đa nền tảng được đồng bộ trực tiếp từ GitHub Releases (" +
           new Date().toLocaleDateString("vi-VN") +
           "). Đối chiếu SHA-256 sau khi tải để chắc chắn file nguyên vẹn.";
       }

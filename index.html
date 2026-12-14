@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Luck Ran Out v0.10.0 — AI Game Hub: 17 trò chơi (7 bộ môn cờ chiến thuật AI Cao Thủ & PvP 1vs1, 4 game bài 18+ chip ảo, 3 game Trí tuệ Sudoku/Dò Mìn/2048 và 3 game Dân gian Cờ Cá Ngựa/Cờ Tỷ Phú/Ô Ăn Quan). Tải 1 file .exe portable cho Windows." />
+    <meta name="description" content="Luck Ran Out v0.12.0 — AI Game Hub đa nền tảng (Windows, macOS, Linux): 21 trò chơi tích hợp gồm 8 bộ môn cờ chiến thuật AI &amp; PvP 1vs1, 4 game bài 18+ chip ảo, 5 game Trí tuệ (Sudoku, Dò Mìn, 2048, Xếp Kim Cương, Solitaire) và 4 game Dân gian &amp; Party (Cờ Cá Ngựa, Cờ Tỷ Phú, Ô Ăn Quan, Ma Sói Online có Voice Chat)." />
     <link rel="icon" href="data:," />
     <title>Luck Ran Out — AI Game Hub · Tải xuống</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,27 +26,36 @@
       <div class="wrap hero-inner">
         <div>
           <div class="hero-badges">
-            <span class="pill gold" id="hero-latest-badge"><span class="dot" style="background:var(--gold-bright)"></span>Phiên bản mới nhất: v0.10.0</span>
-            <span class="pill">17 Trò chơi tích hợp</span>
-            <span class="pill">Windows Portable · Rust + Tauri</span>
+            <span class="pill gold" id="hero-latest-badge"><span class="dot" style="background:var(--gold-bright)"></span>Phiên bản mới nhất: v0.12.0</span>
+            <span class="pill">21 Trò chơi tích hợp</span>
+            <span class="pill">Windows · macOS · Linux · Rust + Tauri</span>
           </div>
           <h1>Luck Ran<br /><span class="out">Out</span> — hết may<br />thì đấu trí.</h1>
           <p class="hero-sub">
-            Nền tảng giải trí &amp; đấu trí <strong>17 trò chơi</strong>: 7 bộ môn cờ chiến thuật AI Cao Thủ &amp; PvP 1vs1,
-            4 game bài 18+ chip ảo, 3 game Trí tuệ và 3 game Dân gian / Gia đình — tất cả gói gọn trong
-            <strong>1 file <span class="mono">.exe</span> duy nhất</strong>, không cần cài đặt.
+            Nền tảng giải trí &amp; đấu trí đa nền tảng với <strong>21 trò chơi</strong>: 8 bộ môn cờ chiến thuật AI Cao Thủ &amp; PvP 1vs1,
+            4 game bài 18+ chip ảo, 5 game Trí tuệ / Puzzle và 4 game Dân gian &amp; Party (gồm <strong>Ma Sói Online có Voice Chat</strong>) —
+            gói gọn siêu nhẹ trên <strong>Windows, macOS &amp; Linux</strong>.
           </p>
           <div class="hero-cta">
-            <a class="btn btn-gold" id="hero-download-btn" href="https://github.com/joker4389/luck-ran-out/releases/download/v0.10.0/LuckRanOut.exe">
+            <a class="btn btn-gold" id="hero-download-btn" href="https://github.com/joker4389/luck-ran-out/releases/download/v0.12.0/LuckRanOut.exe">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
-              Tải LuckRanOut.exe (v0.10.0)
+              Tải Windows LuckRanOut.exe (v0.12.0)
             </a>
             <a class="btn btn-ghost" href="https://github.com/joker4389/luck-ran-out/releases" target="_blank" rel="noopener">Xem trên GitHub</a>
           </div>
+          <div class="hero-platforms" aria-label="Tải cho hệ điều hành khác">
+            <span class="hero-platforms-lbl">Nền tảng khác:</span>
+            <a class="plat-btn" id="hero-dl-mac-arm" href="https://github.com/joker4389/luck-ran-out/releases/download/v0.12.0/LuckRanOut-v0.12.0-macos-apple-silicon.dmg">macOS Chip M (.dmg)</a>
+            <a class="plat-btn" id="hero-dl-mac-intel" href="https://github.com/joker4389/luck-ran-out/releases/download/v0.12.0/LuckRanOut-v0.12.0-macos-intel.dmg">macOS Intel (.dmg)</a>
+            <a class="plat-btn" id="hero-dl-linux" href="https://github.com/joker4389/luck-ran-out/releases/download/v0.12.0/LuckRanOut-v0.12.0-linux-x64.AppImage">Linux (.AppImage)</a>
+          </div>
+          <p class="mac-tip">
+            * Trên <b>macOS</b>, nếu lần đầu mở bị Gatekeeper cảnh báo do ứng dụng chưa ký Apple Developer, mở Terminal và chạy: <code>xattr -cr "/Applications/Luck Ran Out.app"</code>
+          </p>
           <div class="hero-meta">
-            <span>Dung lượng <b id="hero-latest-size">16.8 MB</b></span>
-            <span>Phát hành <b id="hero-latest-date">11/12/2026</b></span>
-            <span>Chạy trực tiếp, <b>không cài đặt</b></span>
+            <span>Windows <b id="hero-latest-size">7.7 MB</b></span>
+            <span>Phát hành <b id="hero-latest-date">14/12/2026</b></span>
+            <span>Hỗ trợ <b>Windows · macOS · Linux</b></span>
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -99,24 +108,24 @@
     <main class="wrap">
       <!-- ================= STATS ================= -->
       <div class="stats" role="list" aria-label="Số liệu nổi bật">
-        <div class="stat" role="listitem"><div class="num">17<em>+</em></div><div class="lbl">Trò chơi cờ, bài &amp; trí tuệ trong 1 app</div></div>
-        <div class="stat" role="listitem"><div class="num">1 file</div><div class="lbl">Portable .exe — mở là chơi ngay</div></div>
-        <div class="stat" role="listitem"><div class="num" id="stat-latest-size">16.8<em> MB</em></div><div class="lbl" id="stat-latest-ver">Dung lượng bản v0.10.0</div></div>
-        <div class="stat" role="listitem"><div class="num">7/7 <em>PvP</em></div><div class="lbl">Đấu 1vs1, phòng riêng mật mã &amp; Spectate</div></div>
+        <div class="stat" role="listitem"><div class="num">21<em>+</em></div><div class="lbl">Trò chơi cờ, bài, trí tuệ &amp; Ma Sói trong 1 app</div></div>
+        <div class="stat" role="listitem"><div class="num">3 OS</div><div class="lbl">Windows Portable · macOS (.dmg) · Linux</div></div>
+        <div class="stat" role="listitem"><div class="num" id="stat-latest-size">7.7<em> MB</em></div><div class="lbl" id="stat-latest-ver">Bản Windows v0.12.0 siêu gọn</div></div>
+        <div class="stat" role="listitem"><div class="num">PvP &amp; Mic</div><div class="lbl">Đấu 1vs1, Ma Sói Online &amp; Voice Chat WebRTC</div></div>
       </div>
 
       <!-- ================= GAMES ================= -->
       <section class="block" id="games">
         <div class="sec-head">
-          <h2>17 trò chơi tích hợp</h2>
+          <h2>21 trò chơi tích hợp</h2>
         </div>
-        <p class="sec-sub">Đủ 4 nhóm: 7 bộ môn Cờ chiến thuật (AI Cao Thủ + PvP 1vs1), 4 Game Bài 18+ chip ảo, 3 Game Trí tuệ và 3 Game Dân gian / Gia đình.</p>
+        <p class="sec-sub">Đủ 4 nhóm: 8 bộ môn Cờ chiến thuật (AI Cao Thủ + PvP 1vs1), 4 Game Bài 18+ chip ảo, 5 Game Trí tuệ / Puzzle và 4 Game Dân gian &amp; Party (gồm Ma Sói Online).</p>
         <div class="filters" role="group" aria-label="Lọc bộ môn">
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">Tất cả (17)</button>
-          <button class="chip" type="button" data-filter="pvp" aria-pressed="false">Cờ PvP 1vs1 (7)</button>
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">Tất cả (21)</button>
+          <button class="chip" type="button" data-filter="pvp" aria-pressed="false">Cờ Chiến Thuật (8)</button>
           <button class="chip" type="button" data-filter="card" aria-pressed="false">Bài 18+ Chip Ảo (4)</button>
-          <button class="chip" type="button" data-filter="puzzle" aria-pressed="false">Trí Tuệ / Puzzle (3)</button>
-          <button class="chip" type="button" data-filter="folk" aria-pressed="false">Dân Gian &amp; Gia Đình (3)</button>
+          <button class="chip" type="button" data-filter="puzzle" aria-pressed="false">Trí Tuệ / Puzzle (5)</button>
+          <button class="chip" type="button" data-filter="folk" aria-pressed="false">Dân Gian &amp; Party (4)</button>
         </div>
         <div class="games" id="games-grid">
           <article class="game" data-modes="pvp learn">
@@ -296,6 +305,46 @@
             <p>Bàn gỗ 2 ô Quan &amp; 10 ô Dân quen thuộc, chuẩn luật ăn liên hoàn, rải dân tàn cuộc &amp; AI Alpha-Beta.</p>
             <div class="tags"><span class="tag">Dân gian VN</span><span class="tag">AI Alpha-Beta</span></div>
           </article>
+
+          <article class="game" data-modes="puzzle">
+            <div class="game-top">
+              <div class="game-ic" aria-hidden="true"><span style="font-size:22px">&#128142;</span></div>
+              <span class="game-no">18</span>
+            </div>
+            <h3>Xếp Kim Cương Saga <span>Match-3</span></h3>
+            <p>Viên đá 3D bóng bẩy, combo sọc laser/bom/cầu vồng, vượt màn vô cực với địa hình khuyết, băng 2 lớp &amp; đá chặn.</p>
+            <div class="tags"><span class="tag">Màn 1 → ∞</span><span class="tag">Combo Đặc Biệt</span></div>
+          </article>
+
+          <article class="game" data-modes="pvp">
+            <div class="game-top">
+              <div class="game-ic" aria-hidden="true"><span style="font-size:22px">&#129409;</span></div>
+              <span class="game-no">19</span>
+            </div>
+            <h3>Cờ Thú <span>Dou Shou Qi</span></h3>
+            <p>Chuẩn luật quốc tế Voi → Chuột, Sư Tử &amp; Hổ nhảy sông, Chuột bơi lội, bẫy &amp; hang cùng AI Alpha-Beta.</p>
+            <div class="tags"><span class="tag">8 Thú · Bẫy &amp; Sông</span><span class="tag">AI Alpha-Beta</span></div>
+          </article>
+
+          <article class="game" data-modes="puzzle">
+            <div class="game-top">
+              <div class="game-ic" aria-hidden="true"><span style="color:var(--gold-bright);font-size:22px">&#127183;</span></div>
+              <span class="game-no">20</span>
+            </div>
+            <h3>Klondike Solitaire <span>Xếp Bài Cổ Điển</span></h3>
+            <p>Rút 1 lá / 3 lá, tự động thu bài cuối ván, gợi ý nước đi thông minh, hoàn tác không giới hạn &amp; tính điểm chuẩn.</p>
+            <div class="tags"><span class="tag">Rút 1 / 3 lá</span><span class="tag">Auto-Finish</span></div>
+          </article>
+
+          <article class="game" data-modes="folk pvp">
+            <div class="game-top">
+              <div class="game-ic" aria-hidden="true"><span style="font-size:22px">&#128058;</span></div>
+              <span class="game-no">21</span>
+            </div>
+            <h3>Ma Sói <span>Werewolf Online &amp; AI</span></h3>
+            <p>9 lá bài Tarot Gothic 3D lật bài, 6–12 người chơi Online (chống gian lận RLS, 3 kênh chat, Voice Chat Mic/Loa) hoặc đấu AI.</p>
+            <div class="tags"><span class="tag pvp">Online 6–12 Người</span><span class="tag learn">Voice Chat</span></div>
+          </article>
         </div>
       </section>
 
@@ -323,9 +372,9 @@
         </div>
 
         <div class="steps">
-          <div class="step"><span class="n">1</span><h3>Tải file .exe</h3><p>Bấm nút tải ở đầu trang — chỉ 16.8 MB, lấy thẳng từ GitHub Releases chính thức.</p></div>
-          <div class="step"><span class="n">2</span><h3>Mở là chơi</h3><p>Bản portable chạy trực tiếp trên Windows, không qua trình cài đặt, không cần quyền admin.</p></div>
-          <div class="step"><span class="n">3</span><h3>Đăng nhập Google</h3><p>Dùng Gmail để đồng bộ điểm số, danh hiệu, lịch sử ván đấu và vào sảnh PvP online.</p></div>
+          <div class="step"><span class="n">1</span><h3>Chọn đúng hệ điều hành</h3><p>Tải bản Windows (.exe), macOS Chip M / Intel (.dmg) hoặc Linux (.AppImage) trực tiếp từ GitHub Releases.</p></div>
+          <div class="step"><span class="n">2</span><h3>Mở là chơi ngay</h3><p>Windows chạy portable không cần cài; macOS kéo vào Applications; Linux cấp quyền chạy AppImage.</p></div>
+          <div class="step"><span class="n">3</span><h3>Đăng nhập Google</h3><p>Dùng Gmail để đồng bộ điểm số, danh hiệu, lịch sử ván đấu, chơi PvP 1vs1 và Ma Sói Online.</p></div>
         </div>
       </section>
 
@@ -338,27 +387,39 @@
         <div class="rel-list">
           <article class="rel latest">
             <div class="rel-head">
-              <span class="rel-ver mono">v0.10.0</span>
+              <span class="rel-ver mono">v0.12.0</span>
               <span class="rel-badge">Mới nhất</span>
-              <span class="rel-date">Phát hành 11/12/2026</span>
+              <span class="rel-date">Phát hành 14/12/2026</span>
             </div>
-            <p class="rel-name">Luck Ran Out v0.10.0 — 17 Game (Poker, Tiến Lên Nam/Bắc, Mậu Binh, Sudoku, Dò Mìn, 2048, Cờ Cá Ngựa, Cờ Tỷ Phú VN, Ô Ăn Quan) + AI Cao Thủ &amp; Nhiệm vụ ngày</p>
+            <p class="rel-name">Luck Ran Out v0.12.0 — 21 trò chơi tích hợp, Ma Sói Online &amp; AI (lá bài Tarot 3D + Voice Chat WebRTC), Xếp Kim Cương Saga, Cờ Thú, Solitaire và phát hành đa nền tảng Windows · macOS · Linux</p>
             <div class="rel-facts">
-              <span>File <b class="mono">LuckRanOut.exe</b></span>
-              <span>Dung lượng <b>16.8 MB</b></span>
-              <span>Trạng thái <b>Sẵn sàng tải</b></span>
+              <span>File chính <b class="mono">LuckRanOut.exe</b></span>
+              <span>Dung lượng Win <b>7.7 MB</b></span>
+              <span>Nền tảng <b>Windows · macOS · Linux</b></span>
             </div>
             <div class="rel-actions">
-              <a class="btn-dl-sm solid" href="https://github.com/joker4389/luck-ran-out/releases/download/v0.10.0/LuckRanOut.exe">
+              <a class="btn-dl-sm solid" href="https://github.com/joker4389/luck-ran-out/releases/download/v0.12.0/LuckRanOut.exe">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
-                Tải (16.8 MB)
+                Windows (7.7 MB)
               </a>
-              <a class="rel-link" href="https://github.com/joker4389/luck-ran-out/releases/tag/v0.10.0" target="_blank" rel="noopener">Chi tiết bản phát hành</a>
+              <a class="btn-dl-sm" href="https://github.com/joker4389/luck-ran-out/releases/download/v0.12.0/LuckRanOut-v0.12.0-macos-apple-silicon.dmg">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+                macOS Chip M
+              </a>
+              <a class="btn-dl-sm" href="https://github.com/joker4389/luck-ran-out/releases/download/v0.12.0/LuckRanOut-v0.12.0-macos-intel.dmg">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+                macOS Intel
+              </a>
+              <a class="btn-dl-sm" href="https://github.com/joker4389/luck-ran-out/releases/download/v0.12.0/LuckRanOut-v0.12.0-linux-x64.AppImage">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+                Linux
+              </a>
+              <a class="rel-link" href="https://github.com/joker4389/luck-ran-out/releases/tag/v0.12.0" target="_blank" rel="noopener">Chi tiết</a>
             </div>
             <div class="sha">
-              <span><b>SHA-256</b></span>
-              <code>9f2f1c2b782988a785000842110243665e72a77a985126c55b3c7350e66e6199</code>
-              <button class="copy-btn" type="button" data-copy="9f2f1c2b782988a785000842110243665e72a77a985126c55b3c7350e66e6199">Sao chép</button>
+              <span><b>SHA-256 (Win)</b></span>
+              <code>e6132a72c9a955448ee44c9cf50aa29e8d145cef03e7cd26b59bb7276b3f4e5f</code>
+              <button class="copy-btn" type="button" data-copy="e6132a72c9a955448ee44c9cf50aa29e8d145cef03e7cd26b59bb7276b3f4e5f">Sao chép</button>
             </div>
           </article>
 
