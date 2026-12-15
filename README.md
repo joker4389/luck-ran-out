@@ -3,7 +3,7 @@
 Trang giới thiệu và tải xuống chính thức của **Luck Ran Out**, ứng dụng giải trí & đấu trí đa nền tảng (**Windows · macOS · Linux**) tích hợp **17 trò chơi chuẩn luật quốc tế**, lõi AI Rust tốc độ cao, Sảnh Online PvP 1vs1 và Ma Sói Online có Voice Chat.
 
 - **Trang tải chính thức:** https://joker4389.github.io/luck-ran-out/
-- **Phiên bản mới nhất:** `v0.13.0`
+- **Phiên bản mới nhất:** `v0.14.0` (Game Launcher UI toàn màn hình · Song ngữ ENG/VIE · Global Social Chat Chung/Riêng RLS & Gửi File lưu ổ cứng · Solitaire kéo thả 60 FPS · Shop Mở Khóa Chip & UNO)
 - **Nền tảng hỗ trợ:** Windows Portable (`.exe`) · macOS Apple Silicon & Intel (`.dmg`) · Linux (`.AppImage`)
 - **Công nghệ cốt lõi:** Rust + Tauri v2 + React + Supabase
 
