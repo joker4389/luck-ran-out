@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Chính sách Quyền riêng tư (Privacy Policy) của Luck Ran Out — AI Game Hub bởi Bảo Nam (Troy) / Bp-Solution."
+    />
+    <link rel="icon" href="data:," />
+    <title>Chính sách Quyền riêng tư · Privacy Policy — Luck Ran Out</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/hero.css" />
+    <link rel="stylesheet" href="assets/css/privacy.css" />
+    <link rel="stylesheet" href="assets/css/responsive.css" />
+    <style>
+      .priv-hero {
+        padding: 44px 0 32px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .priv-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+      .priv-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: var(--hero-ink, #f8fafc);
+        text-decoration: none;
+        font-size: 13.5px;
+        font-weight: 700;
+        transition: border-color 0.16s ease, background 0.16s ease;
+      }
+      .priv-back:hover {
+        border-color: var(--gold-bright, #fbbf24);
+        background: rgba(245, 184, 61, 0.14);
+      }
+      .lang-switch {
+        display: inline-flex;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 11px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .lang-btn {
+        border: none;
+        background: transparent;
+        color: var(--muted, #94a3b8);
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .lang-btn.active {
+        background: linear-gradient(135deg, #f5b83d, #d97706);
+        color: #0b101b;
+      }
+      .priv-hero h1 {
+        font-size: clamp(28px, 4vw, 42px);
+        line-height: 1.15;
+        margin: 12px 0 10px;
+      }
+      .priv-meta {
+        color: var(--muted, #94a3b8);
+        font-size: 13.5px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .priv-doc {
+        padding: 34px 0 56px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .priv-section {
+        background: rgba(17, 24, 39, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 16px;
+        padding: 22px 24px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      }
+      .priv-section h2 {
+        margin: 0 0 10px;
+        font-size: 18px;
+        color: var(--gold-bright, #fbbf24);
+      }
+      .priv-section p,
+      .priv-section li {
+        font-size: 14.5px;
+        line-height: 1.7;
+        color: var(--ink, #e2e8f0);
+      }
+      .priv-section ul {
+        margin: 8px 0 0;
+        padding-left: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .priv-summary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+      }
+      .priv-summary-box {
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(245, 184, 61, 0.22);
+        font-size: 13.5px;
+        line-height: 1.55;
+      }
+      .priv-summary-box b {
+        display: block;
+        color: #34d399;
+        margin-bottom: 4px;
+      }
+      [data-lang-pane] {
+        display: none;
+      }
+      [data-lang-pane].active {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="priv-hero">
+      <div class="wrap">
+        <div class="priv-topbar">
+          <a class="priv-back" href="index.html">← Quay lại Trang chủ · Back to Home</a>
+          <div class="lang-switch" role="tablist" aria-label="Language">
+            <button type="button" class="lang-btn active" data-set-lang="vi">Tiếng Việt</button>
+            <button type="button" class="lang-btn" data-set-lang="en">English</button>
+          </div>
+        </div>
+        <span class="pill gold">Luck Ran Out — AI Game Hub</span>
+        <h1 id="page-title">Chính sách Quyền riêng tư</h1>
+        <div class="priv-meta">
+          <span>Cập nhật lần cuối: <b>16/12/2026</b></span>
+          <span>Đơn vị phát triển: <b>Bảo Nam (Troy) · Bp-Solution</b></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap priv-doc">
+      <!-- ================= VIETNAMESE ================= -->
+      <div data-lang-pane="vi" class="active">
+        <section class="priv-section">
+          <h2>1. Tổng quan &amp; Cam kết</h2>
+          <p>
+            <strong>Luck Ran Out</strong> là ứng dụng trò chơi cờ chiến thuật, trí tuệ và giải trí đa nền tảng
+            (Windows, macOS, Linux) phát hành miễn phí cho mục đích giải trí phi thương mại. Chúng tôi tôn trọng
+            quyền riêng tư của bạn và chỉ thu thập tối thiểu thông tin cần thiết để đồng bộ hồ sơ chơi game.
+          </p>
+          <div class="priv-summary-grid">
+            <div class="priv-summary-box">
+              <b>Không bán dữ liệu</b>
+              Không chia sẻ, cho thuê hay bán dữ liệu cá nhân cho bên thứ ba hoặc mạng quảng cáo.
+            </div>
+            <div class="priv-summary-box">
+              <b>Không giao dịch tiền thật</b>
+              Xu Thưởng &amp; Điểm Hạng Elo chỉ kiếm miễn phí trong game, không nạp tiền, không quy đổi tiền thật.
+            </div>
+            <div class="priv-summary-box">
+              <b>Mã hóa AES-256-GCM + RSA-2048</b>
+              Bộ đệm cục bộ trên máy được mã hóa thành file <span class="mono">.dat</span> an toàn.
+            </div>
+          </div>
+        </section>
+
+        <section class="priv-section">
+          <h2>2. Dữ liệu chúng tôi thu thập khi bạn đăng nhập Google</h2>
+          <p>Bạn có thể chơi chế độ Khách (Offline) mà không cần cung cấp bất kỳ thông tin nào. Khi bạn chủ động chọn <strong>Đăng nhập bằng Google (OAuth 2.0 qua Supabase Auth)</strong>, chúng tôi chỉ tiếp nhận:</p>
+          <ul>
+            <li><strong>Thông tin hồ sơ cơ bản từ Google:</strong> Địa chỉ Email, Tên hiển thị và Ảnh đại diện (Avatar URL) để định danh tài khoản và hiển thị trên Bảng Xếp Hạng / Phòng đấu Online.</li>
+            <li><strong>Dữ liệu tiến độ trò chơi:</strong> Điểm Kỳ Thủ, Điểm Hạng Elo theo mùa, Xu Thưởng miễn phí, chuỗi thắng, vật phẩm đã mở khóa trong Cửa Hàng và lịch sử ván đấu.</li>
+            <li><strong>Tin nhắn giao lưu trực tuyến:</strong> Tin nhắn Chat Sảnh Chung (tự động dọn sau 3 ngày), tin nhắn riêng &amp; chat phòng đấu bảo mật RLS (Row Level Security). Tệp/ảnh chia sẻ trong chat được lưu bộ đệm trực tiếp trên ổ cứng của người dùng.</li>
+            <li><strong>Âm thanh Voice Chat (Ma Sói Online):</strong> Kết nối trực tiếp WebRTC chỉ kích hoạt khi bạn chủ động cấp quyền micro; chúng tôi <strong>không</strong> ghi âm hay lưu trữ giọng nói trên máy chủ.</li>
+          </ul>
+        </section>
+
+        <section class="priv-section">
+          <h2>3. Lưu trữ, đồng bộ &amp; bảo mật</h2>
+          <ul>
+            <li>Khi có kết nối Internet và đã đăng nhập, dữ liệu hồ sơ được đồng bộ trực tiếp với cơ sở dữ liệu đám mây Supabase (có bảo vệ Row Level Security và kết nối HTTPS/TLS).</li>
+            <li>Khi ngoại tuyến (Offline), ứng dụng sử dụng bộ nhớ đệm cục bộ mã hóa bằng AES-256-GCM + khóa RSA-2048 (<span class="mono">stats.dat</span>, <span class="mono">config.dat</span>, <span class="mono">auth.dat</span>).</li>
+            <li>Khóa API AI (Google Gemini, OpenAI, Claude...) do bạn tự nhập — nếu có — được lưu mã hóa cục bộ trên máy của bạn và không bao giờ gửi về máy chủ của chúng tôi.</li>
+          </ul>
+        </section>
+
+        <section class="priv-section">
+          <h2>4. Quyền của người dùng &amp; Xóa dữ liệu</h2>
+          <p>Bạn toàn quyền kiểm soát dữ liệu của mình:</p>
+          <ul>
+            <li>Đăng xuất bất cứ lúc nào trong mục <strong>Tài khoản &amp; Cài đặt</strong> trong ứng dụng.</li>
+            <li>Đặt lại toàn bộ điểm số hoặc xóa thư mục dữ liệu cục bộ trên máy.</li>
+            <li>Yêu cầu xóa hoàn toàn tài khoản và dữ liệu hồ sơ trên Supabase bằng cách liên hệ trực tiếp qua trang GitHub chính thức của dự án.</li>
+          </ul>
+        </section>
+
+        <section class="priv-section">
+          <h2>5. Liên hệ</h2>
+          <p>
+            Mọi thắc mắc về Chính sách Quyền riêng tư hoặc yêu cầu xóa dữ liệu, vui lòng liên hệ:
+            <strong>Bảo Nam (Troy) — Bp-Solution</strong> qua
+            <a href="https://github.com/joker4389/luck-ran-out/issues" style="color: var(--gold-bright);">GitHub Issues (luck-ran-out)</a>.
+          </p>
+        </section>
+      </div>
+
+      <!-- ================= ENGLISH ================= -->
+      <div data-lang-pane="en">
+        <section class="priv-section">
+          <h2>1. Overview &amp; Commitment</h2>
+          <p>
+            <strong>Luck Ran Out</strong> is a free, non-commercial multi-platform strategy &amp; puzzle desktop game hub
+            (Windows, macOS, Linux). We respect your privacy and collect only the minimal data required to sync your
+            player profile and enable online multiplayer matches.
+          </p>
+          <div class="priv-summary-grid">
+            <div class="priv-summary-box">
+              <b>Zero Data Selling</b>
+              We never sell, rent, or share personal information with third-party advertisers or brokers.
+            </div>
+            <div class="priv-summary-box">
+              <b>No Real-Money Transactions</b>
+              Reward Coins and Elo Ratings are earned strictly through free gameplay and cannot be bought or cashed out.
+            </div>
+            <div class="priv-summary-box">
+              <b>AES-256-GCM + RSA-2048</b>
+              Local offline cache files (<span class="mono">.dat</span>) are encrypted on your device.
+            </div>
+          </div>
+        </section>
+
+        <section class="priv-section">
+          <h2>2. Information Collected via Google Sign-In</h2>
+          <p>
+            You may play in Offline Guest Mode without providing any personal data. When you choose to sign in using
+            <strong>Google OAuth 2.0 (via Supabase Auth)</strong>, we access only:
+          </p>
+          <ul>
+            <li><strong>Basic Google Profile:</strong> Email address, display name, and avatar URL to identify your profile on leaderboards and online rooms.</li>
+            <li><strong>Gameplay Progress:</strong> Rank points, seasonal Elo rating, free Reward Coins, win streaks, unlocked cosmetic shop items, and match history.</li>
+            <li><strong>Online Chat &amp; Multiplayer:</strong> Global lobby chat (auto-purged after 3 days) and RLS-protected private/room messages. Shared chat files are cached locally on users' own disks.</li>
+            <li><strong>Voice Chat (Werewolf Online):</strong> Peer-to-peer WebRTC audio is activated only when you explicitly grant microphone permission and is <strong>never</strong> recorded or stored on our servers.</li>
+          </ul>
+        </section>
+
+        <section class="priv-section">
+          <h2>3. Storage, Synchronization &amp; Security</h2>
+          <ul>
+            <li>When signed in and online, your profile syncs over HTTPS/TLS with Supabase protected by Row Level Security (RLS).</li>
+            <li>When offline, the app falls back to locally encrypted <span class="mono">.dat</span> cache files.</li>
+            <li>Optional personal AI API keys (Gemini, OpenAI, Claude) remain encrypted strictly on your local machine and are never transmitted to our servers.</li>
+          </ul>
+        </section>
+
+        <section class="priv-section">
+          <h2>4. Your Rights &amp; Data Deletion</h2>
+          <ul>
+            <li>Sign out at any time from <strong>Account &amp; Settings</strong> inside the app.</li>
+            <li>Reset your statistics or delete local encrypted cache files on your device.</li>
+            <li>Request permanent deletion of your cloud profile data at any time via our official GitHub repository.</li>
+          </ul>
+        </section>
+
+        <section class="priv-section">
+          <h2>5. Contact</h2>
+          <p>
+            For privacy questions or account deletion requests, please contact
+            <strong>Bao Nam (Troy) — Bp-Solution</strong> via
+            <a href="https://github.com/joker4389/luck-ran-out/issues" style="color: var(--gold-bright);">GitHub Issues (luck-ran-out)</a>.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap foot-in">
+        <div class="foot-brand">
+          <div class="foot-title">Luck Ran Out — AI Game Hub</div>
+          <div class="foot-credits">
+            <span>Ý tưởng &amp; Tác giả: <b>Bảo Nam (Troy)</b></span>
+            <span>Copyright &copy; 2026 <b>Bp-Solution</b>. All rights reserved.</span>
+          </div>
+        </div>
+        <nav aria-label="Liên kết cuối trang">
+          <a href="index.html">Trang chủ</a>
+          <a href="index.html#releases">Tải xuống</a>
+          <a href="privacy.html">Chính sách bảo mật</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const btns = document.querySelectorAll("[data-set-lang]");
+        const panes = document.querySelectorAll("[data-lang-pane]");
+        const titleEl = document.getElementById("page-title");
+        function setLang(lang) {
+          btns.forEach((b) => b.classList.toggle("active", b.dataset.setLang === lang));
+          panes.forEach((p) => p.classList.toggle("active", p.dataset.langPane === lang));
+          if (titleEl) {
+            titleEl.textContent = lang === "en" ? "Privacy Policy" : "Chính sách Quyền riêng tư";
+          }
+          document.documentElement.lang = lang;
+        }
+        btns.forEach((b) => b.addEventListener("click", () => setLang(b.dataset.setLang)));
+      })();
+    </script>
+  </body>
+</html>
