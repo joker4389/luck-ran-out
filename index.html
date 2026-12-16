@@ -22,8 +22,26 @@
   </head>
   <body>
 
+    <!-- ================= TOP NAV ================= -->
+    <nav class="topnav" aria-label="Điều hướng chính">
+      <div class="wrap topnav-inner">
+        <a class="topnav-brand" href="#top">
+          <span>Luck Ran <span class="brand-out">Out</span></span>
+          <span class="brand-ver">v0.15.0</span>
+        </a>
+        <div class="topnav-actions">
+          <a class="topnav-link" href="#games">Trò chơi</a>
+          <a class="topnav-link" href="#releases">Tải xuống</a>
+          <a class="btn-play-nav" href="play.html">
+            <span class="live-dot" aria-hidden="true"></span>
+            🌐 Chơi ngay trên Web
+          </a>
+        </div>
+      </div>
+    </nav>
+
     <!-- ================= HERO ================= -->
-    <header class="hero">
+    <header class="hero" id="top">
       <div class="wrap hero-inner">
         <div>
           <div class="hero-badges">
@@ -33,16 +51,18 @@
           </div>
           <h1>Luck Ran<br /><span class="out">Out</span> — hết may<br />thì đấu trí.</h1>
           <p class="hero-sub">
-            Nền tảng giải trí &amp; đấu trí đa nền tảng với <strong>17 trò chơi</strong>: 8 bộ môn cờ chiến thuật AI Cao Thủ &amp; PvP 1vs1 (bộ Cờ Vua Gothic 3D, Cờ Tướng 3D, Cờ Thú),
-            5 game Trí tuệ / Puzzle và 4 game Dân gian &amp; Party (gồm <strong>Ma Sói Online có Voice Chat</strong>) —
-            gói gọn siêu nhẹ trên <strong>Windows, macOS &amp; Linux</strong>.
+            Nền tảng giải trí &amp; đấu trí đa nền tảng với <strong>21 trò chơi</strong>: 11 bộ môn cờ chiến thuật AI Cao Thủ &amp; PvP 1vs1 (Cờ Vây, Cờ Vua Gothic 3D, Cờ Tướng 3D, Cờ Thú, Bắn Tàu, Dominoes, Cờ Nhảy),
+            5 game Trí tuệ / Puzzle và 5 game Dân gian &amp; Party (gồm <strong>Ma Sói Voice Chat &amp; UNO Leo Hạng Elo</strong>) —
+            gói gọn siêu nhẹ trên <strong>Windows, macOS, Linux &amp; Web</strong>.
           </p>
           <div class="hero-cta">
+            <a class="btn btn-play" href="play.html">
+              🌐 Chơi ngay trên Web →
+            </a>
             <a class="btn btn-gold" id="hero-download-btn" href="https://github.com/joker4389/luck-ran-out/releases/download/v0.15.0/LuckRanOut.exe">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
               Tải Windows LuckRanOut.exe (v0.15.0)
             </a>
-            <a class="btn btn-ghost" href="play.html">🌐 Chơi ngay trên Web →</a>
           </div>
           <div class="hero-platforms" aria-label="Tải cho hệ điều hành khác">
             <span class="hero-platforms-lbl">Nền tảng khác:</span>
@@ -217,7 +237,7 @@
       <!-- ================= GAMES ================= -->
       <section class="block" id="games">
         <div class="sec-head">
-          <h2>17 trò chơi tích hợp</h2>
+          <h2>21 trò chơi tích hợp</h2>
         </div>
         <p class="sec-sub">Đủ 3 nhóm thân thiện mọi lứa tuổi: 8 bộ môn Cờ chiến thuật (AI Cao Thủ + PvP 1vs1), 5 Game Trí tuệ / Puzzle và 4 Game Dân gian &amp; Ma Sói Online.</p>
         <div class="filters" role="group" aria-label="Lọc bộ môn">

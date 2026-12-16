@@ -1,4 +1,79 @@
-/* hero.css — hero banner: badges, headline, CTAs, board artwork */
+/* hero.css — top nav bar & hero banner: badges, headline, CTAs, board artwork */
+
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(11, 16, 28, .88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(51, 63, 92, .65);
+}
+.topnav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+  padding: 10px 0;
+}
+.topnav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: -.01em;
+}
+.topnav-brand .brand-out { color: var(--gold-bright); }
+.topnav-brand .brand-ver {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold-bright);
+  border: 1px solid rgba(245, 184, 61, .35);
+}
+.topnav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.topnav-link {
+  color: var(--hero-muted);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: color .15s ease, background .15s ease;
+}
+.topnav-link:hover { color: #fff; background: rgba(255, 255, 255, .06); }
+.btn-play-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 13.5px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  color: #052014;
+  background: linear-gradient(135deg, #34d399, #10b981);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, .32);
+  transition: transform .15s ease, filter .15s ease;
+}
+.btn-play-nav:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-play-nav .live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #052014;
+  box-shadow: 0 0 0 3px rgba(5, 32, 20, .2);
+}
 
 .hero {
   background:
@@ -45,6 +120,12 @@ h1 .out { color: var(--gold-bright); }
 .btn svg { flex: none; }
 .btn-gold { background: var(--gold-bright); color: var(--gold-ink); box-shadow: 0 12px 30px rgba(245, 184, 61, .28); }
 .btn-gold:hover { filter: brightness(1.07); transform: translateY(-2px); }
+.btn-play {
+  background: linear-gradient(135deg, #34d399, #10b981);
+  color: #052014;
+  box-shadow: 0 12px 30px rgba(16, 185, 129, .28);
+}
+.btn-play:hover { filter: brightness(1.08); transform: translateY(-2px); }
 .btn-ghost { border: 1px solid var(--hero-line); color: var(--hero-ink); background: rgba(255, 255, 255, .03); }
 .btn-ghost:hover { border-color: var(--faint); transform: translateY(-2px); }
 .hero-meta {

@@ -14,6 +14,8 @@
 }
 
 @media (max-width: 560px) {
+  .topnav-link, .topnav-brand .brand-ver { display: none; }
+  .btn-play-nav { padding: 8px 13px; font-size: 12.5px; }
   .games, .feats, .steps, .roadmap-grid { grid-template-columns: 1fr; }
   .btn { width: 100%; }
   .hero-cta { flex-direction: column; align-items: stretch; }
