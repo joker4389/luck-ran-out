@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <meta name="description" content="Luck Ran Out v0.15.0 — AI Game Hub đa nền tảng (Windows, macOS, Linux): 21 trò chơi cờ, trí tuệ, dân gian, Ma Sói, UNO Leo Hạng Elo, Bắn Tàu, Dominoes &amp; Cờ Nhảy; giao diện Modern Arena không cuộn, song ngữ ENG/VIE, Thế Cờ Ngày &amp; Cửa Hàng Xu Thưởng." />
     <link rel="icon" href="data:," />
     <title>Luck Ran Out — AI Game Hub · Tải xuống</title>
@@ -18,9 +18,14 @@
     <link rel="stylesheet" href="assets/css/releases.css" />
     <link rel="stylesheet" href="assets/css/privacy.css" />
     <link rel="stylesheet" href="assets/css/roadmap.css" />
+    <link rel="stylesheet" href="assets/css/go-theme.css" />
     <link rel="stylesheet" href="assets/css/responsive.css" />
   </head>
   <body>
+    <!-- ================= FULL-PAGE ANIMATED GO BACKGROUND ================= -->
+    <div class="go-bg" aria-hidden="true">
+      <div class="go-bg-grid"></div>
+    </div>
 
     <!-- ================= TOP NAV ================= -->
     <nav class="topnav" aria-label="Điều hướng chính">
@@ -80,51 +85,26 @@
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
-          <svg viewBox="0 0 360 360" role="img" aria-label="Bàn cờ vây với các quân đen trắng và một quân cờ vua">
-            <rect x="30" y="30" width="300" height="300" rx="22" fill="#151c2c" stroke="#333f5c" stroke-width="1.5"/>
-            <g stroke="#39445e" stroke-width="1.4">
-              <path d="M66 66h228M66 102h228M66 138h228M66 174h228M66 210h228M66 246h228M66 282h228"/>
-              <path d="M66 66v228M102 66v228M138 66v228M174 66v228M210 66v228M246 66v228M282 66v228"/>
-            </g>
-            <g fill="#5a6a8c">
-              <circle cx="102" cy="102" r="3.4"/><circle cx="246" cy="102" r="3.4"/>
-              <circle cx="102" cy="246" r="3.4"/><circle cx="246" cy="246" r="3.4"/>
-              <circle cx="174" cy="174" r="3.4"/>
-            </g>
-            <defs>
-              <radialGradient id="stoneB" cx="35%" cy="30%" r="80%">
-                <stop offset="0%" stop-color="#5b6a86"/><stop offset="55%" stop-color="#232c42"/><stop offset="100%" stop-color="#0d1220"/>
-              </radialGradient>
-              <radialGradient id="stoneW" cx="35%" cy="30%" r="80%">
-                <stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#dbe2ee"/><stop offset="100%" stop-color="#a9b4c8"/>
-              </radialGradient>
-            </defs>
-            <g>
-              <circle cx="138" cy="138" r="16.5" fill="url(#stoneB)"/>
-              <circle cx="174" cy="138" r="16.5" fill="url(#stoneB)"/>
-              <circle cx="138" cy="174" r="16.5" fill="url(#stoneW)"/>
-              <circle cx="210" cy="174" r="16.5" fill="url(#stoneB)"/>
-              <circle cx="174" cy="210" r="16.5" fill="url(#stoneW)"/>
-              <circle cx="210" cy="210" r="16.5" fill="url(#stoneW)"/>
-              <circle cx="246" cy="246" r="16.5" fill="url(#stoneB)"/>
-              <circle cx="102" cy="246" r="16.5" fill="url(#stoneW)"/>
-              <circle cx="246" cy="138" r="16.5" fill="url(#stoneW)"/>
-            </g>
-            <circle cx="174" cy="174" r="21" fill="none" stroke="#f5b83d" stroke-width="2" stroke-dasharray="4 5"/>
-            <circle cx="174" cy="174" r="4.5" fill="#f5b83d"/>
-            <g transform="translate(252 36)">
-              <rect x="0" y="0" width="76" height="76" rx="16" fill="#f5b83d"/>
-              <text x="38" y="55" text-anchor="middle" font-size="46" fill="#1c1503">&#9822;</text>
-            </g>
-            <g transform="translate(8 252)">
-              <rect x="0" y="0" width="64" height="64" rx="14" fill="#101623" stroke="#333f5c"/>
-              <circle cx="32" cy="32" r="17" fill="none" stroke="#f5b83d" stroke-width="2.4"/>
-              <text x="32" y="42" text-anchor="middle" font-size="21" font-weight="700" fill="#f5b83d">&#36512;</text>
-            </g>
-          </svg>
+          <div class="go-board-frame">
+            <div class="go-board" role="img" aria-label="Bàn cờ vây 19×19 với các quân đen trắng đang đặt dần"></div>
+          </div>
         </div>
       </div>
     </header>
+
+    <!-- ================= DUAL WING BANNERS ================= -->
+    <aside class="side-banner banner-go" aria-label="Cờ Vây">
+      <span class="banner-stones" aria-hidden="true"></span>
+      <p class="banner-title">Cờ Vây</p>
+      <p class="banner-text">Đấu AI &amp; PvP 1vs1</p>
+      <a class="banner-btn" href="#games">Vào ván</a>
+    </aside>
+    <aside class="side-banner banner-wolf" aria-label="Ma Sói Online">
+      <span class="banner-moon" aria-hidden="true"></span>
+      <p class="banner-title">Ma Sói Online</p>
+      <p class="banner-text">6–12 người chơi</p>
+      <a class="banner-btn" href="#games">Vào phòng</a>
+    </aside>
 
     <main class="wrap">
       <!-- ================= STATS ================= -->
@@ -239,15 +219,15 @@
         <div class="sec-head">
           <h2>21 trò chơi tích hợp</h2>
         </div>
-        <p class="sec-sub">Đủ 3 nhóm thân thiện mọi lứa tuổi: 8 bộ môn Cờ chiến thuật (AI Cao Thủ + PvP 1vs1), 5 Game Trí tuệ / Puzzle và 4 Game Dân gian &amp; Ma Sói Online.</p>
+        <p class="sec-sub">Đủ 3 nhóm thân thiện mọi lứa tuổi: 11 bộ môn Cờ chiến thuật (AI Cao Thủ + PvP 1vs1), 5 Game Trí tuệ / Puzzle và 5 Game Dân gian, UNO &amp; Ma Sói Online.</p>
         <div class="filters" role="group" aria-label="Lọc bộ môn">
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">Tất cả (17)</button>
-          <button class="chip" type="button" data-filter="pvp" aria-pressed="false">Cờ Chiến Thuật (8)</button>
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">Tất cả (21)</button>
+          <button class="chip" type="button" data-filter="pvp" aria-pressed="false">Cờ Chiến Thuật (11)</button>
           <button class="chip" type="button" data-filter="puzzle" aria-pressed="false">Trí Tuệ / Puzzle (5)</button>
-          <button class="chip" type="button" data-filter="folk" aria-pressed="false">Dân Gian &amp; Ma Sói (4)</button>
+          <button class="chip" type="button" data-filter="folk" aria-pressed="false">Dân Gian, UNO &amp; Ma Sói (5)</button>
         </div>
         <div class="games" id="games-grid">
-          <article class="game" data-modes="pvp learn">
+          <article class="game" data-modes="pvp learn" style="--card-color:#20c58c; --card-soft:#dff7ec">
             <div class="game-top">
               <div class="game-ic" aria-hidden="true">
                 <svg width="30" height="30" viewBox="0 0 30 30"><circle cx="11" cy="11" r="7.5" fill="#232c42" stroke="#5a6a8c"/><circle cx="20" cy="20" r="7.5" fill="#e6ebf4" stroke="#a9b4c8"/></svg>
@@ -259,7 +239,7 @@
             <div class="tags"><span class="tag">19×19 · 13×13 · 9×9</span><span class="tag learn">6 bài học</span></div>
           </article>
 
-          <article class="game" data-modes="pvp">
+          <article class="game" data-modes="pvp" style="--card-color:#10b981; --card-soft:#d1fae5">
             <div class="game-top">
               <div class="game-ic" aria-hidden="true"><span style="color:var(--ink)">&#9822;</span></div>
               <span class="game-no">02</span>
@@ -269,7 +249,7 @@
             <div class="tags"><span class="tag">Luật FIDE</span><span class="tag pvp">PvP 1vs1 Online</span></div>
           </article>
 
-          <article class="game" data-modes="pvp learn">
+          <article class="game" data-modes="pvp learn" style="--card-color:#20c58c; --card-soft:#dff7ec">
             <div class="game-top">
               <div class="game-ic" aria-hidden="true"><span style="color:#c0392b;font-weight:700">&#36512;</span></div>
               <span class="game-no">03</span>
@@ -279,7 +259,7 @@
             <div class="tags"><span class="tag">Bàn 9×10</span><span class="tag learn">6 bài sát cục</span><span class="tag pvp">PvP 1vs1</span></div>
           </article>
 
-          <article class="game" data-modes="pvp">
+          <article class="game" data-modes="pvp" style="--card-color:#10b981; --card-soft:#d1fae5">
             <div class="game-top">
               <div class="game-ic" aria-hidden="true">
                 <svg width="28" height="28" viewBox="0 0 28 28"><g fill="var(--ink)"><circle cx="6" cy="6" r="2.6"/><circle cx="14" cy="14" r="2.6"/><circle cx="22" cy="22" r="2.6"/></g><g fill="var(--gold-bright)"><circle cx="22" cy="6" r="2.6"/><circle cx="6" cy="22" r="2.6"/></g></svg>
@@ -291,7 +271,7 @@
             <div class="tags"><span class="tag">15×15 · Đồng hồ 1p</span><span class="tag pvp">PvP 1vs1</span></div>
           </article>
 
-          <article class="game" data-modes="pvp">
+          <article class="game" data-modes="pvp" style="--card-color:#10b981; --card-soft:#d1fae5">
             <div class="game-top">
               <div class="game-ic" aria-hidden="true"><span style="color:var(--gold);font-weight:900">?</span></div>
               <span class="game-no">05</span>
@@ -301,7 +281,7 @@
             <div class="tags"><span class="tag">15 quân úp</span><span class="tag pvp">PvP 1vs1</span></div>
           </article>
 
-          <article class="game" data-modes="pvp">
+          <article class="game" data-modes="pvp" style="--card-color:#10b981; --card-soft:#d1fae5">
             <div class="game-top">
               <div class="game-ic" aria-hidden="true">
                 <svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" fill="#e6ebf4" stroke="#a9b4c8"/><path d="M14 4a10 10 0 0 1 0 20z" fill="#232c42"/></svg>
@@ -313,7 +293,7 @@
             <div class="tags"><span class="tag">8×8 · Alpha-Beta</span><span class="tag pvp">PvP 1vs1</span></div>
           </article>
 
-          <article class="game" data-modes="pvp">
+          <article class="game" data-modes="pvp" style="--card-color:#10b981; --card-soft:#d1fae5">
             <div class="game-top">
               <div class="game-ic" aria-hidden="true">
                 <svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="11" r="8" fill="#c0392b"/><circle cx="14" cy="18" r="8" fill="#8e2f24"/><circle cx="14" cy="11" r="4.5" fill="none" stroke="#f3f5f8" stroke-width="1.6"/></svg>
@@ -325,7 +305,7 @@
             <div class="tags"><span class="tag">Multi-Jump · Phong Vua</span><span class="tag pvp">PvP 1vs1</span></div>
           </article>
 
-          <article class="game" data-modes="puzzle">
+          <article class="game" data-modes="puzzle" style="--card-color:#2563eb; --card-soft:#e0f2fe">
             <div class="game-top">
               <div class="game-ic" aria-hidden="true"><span style="color:var(--gold-bright);font-weight:900">9×9</span></div>
               <span class="game-no">08</span>
@@ -335,7 +315,7 @@
             <div class="tags"><span class="tag">4 cấp độ</span><span class="tag learn">Ghi chú nháp</span></div>
           </article>
 
-          <article class="game" data-modes="puzzle">
+          <article class="game" data-modes="puzzle" style="--card-color:#2563eb; --card-soft:#e0f2fe">
             <div class="game-top">
               <div class="game-ic" aria-hidden="true"><span style="font-size:22px">&#128163;</span></div>
               <span class="game-no">09</span>
@@ -345,7 +325,7 @@
             <div class="tags"><span class="tag">Kinh điển</span><span class="tag">Chord-click</span></div>
           </article>
 
-          <article class="game" data-modes="puzzle">
+          <article class="game" data-modes="puzzle" style="--card-color:#2563eb; --card-soft:#e0f2fe">
             <div class="game-top">
               <div class="game-ic" aria-hidden="true"><span style="color:var(--gold-bright);font-weight:900;font-size:15px">2048</span></div>
               <span class="game-no">10</span>
@@ -355,7 +335,7 @@
             <div class="tags"><span class="tag">4×4 &amp; 5×5 Vô cực</span><span class="tag">Lưu kỷ lục</span></div>
           </article>
 
-          <article class="game" data-modes="folk">
+          <article class="game" data-modes="folk" style="--card-color:#d97706; --card-soft:#fef3c7">
             <div class="game-top">
               <div class="game-ic" aria-hidden="true"><span style="color:#ef4444;font-size:24px">&#9822;</span></div>
               <span class="game-no">11</span>
@@ -365,7 +345,7 @@
             <div class="tags"><span class="tag">4 Người · Xúc xắc 3D</span><span class="tag">Dân gian</span></div>
           </article>
 
-          <article class="game" data-modes="folk">
+          <article class="game" data-modes="folk" style="--card-color:#d97706; --card-soft:#fef3c7">
             <div class="game-top">
               <div class="game-ic" aria-hidden="true"><span style="font-size:22px">&#127968;</span></div>
               <span class="game-no">12</span>
@@ -375,7 +355,7 @@
             <div class="tags"><span class="tag">28 Địa danh VN</span><span class="tag">Xúc xắc 3D</span></div>
           </article>
 
-          <article class="game" data-modes="folk">
+          <article class="game" data-modes="folk" style="--card-color:#d97706; --card-soft:#fef3c7">
             <div class="game-top">
               <div class="game-ic" aria-hidden="true"><span style="color:var(--gold-bright);font-size:22px">&#9673;</span></div>
               <span class="game-no">13</span>
@@ -385,7 +365,7 @@
             <div class="tags"><span class="tag">Dân gian VN</span><span class="tag">AI Alpha-Beta</span></div>
           </article>
 
-          <article class="game" data-modes="puzzle">
+          <article class="game" data-modes="puzzle" style="--card-color:#2563eb; --card-soft:#e0f2fe">
             <div class="game-top">
               <div class="game-ic" aria-hidden="true"><span style="font-size:22px">&#128142;</span></div>
               <span class="game-no">14</span>
@@ -395,7 +375,7 @@
             <div class="tags"><span class="tag">Màn 1 → ∞</span><span class="tag">Combo Đặc Biệt</span></div>
           </article>
 
-          <article class="game" data-modes="pvp">
+          <article class="game" data-modes="pvp" style="--card-color:#10b981; --card-soft:#d1fae5">
             <div class="game-top">
               <div class="game-ic" aria-hidden="true"><span style="font-size:22px">&#129409;</span></div>
               <span class="game-no">15</span>
@@ -405,7 +385,7 @@
             <div class="tags"><span class="tag">8 Thú · Bẫy &amp; Sông</span><span class="tag">AI Alpha-Beta</span></div>
           </article>
 
-          <article class="game" data-modes="puzzle">
+          <article class="game" data-modes="puzzle" style="--card-color:#2563eb; --card-soft:#e0f2fe">
             <div class="game-top">
               <div class="game-ic" aria-hidden="true"><span style="color:var(--gold-bright);font-size:22px">&#127183;</span></div>
               <span class="game-no">16</span>
@@ -415,14 +395,54 @@
             <div class="tags"><span class="tag">Rút 1 / 3 lá</span><span class="tag">Auto-Finish</span></div>
           </article>
 
-          <article class="game" data-modes="folk pvp">
+          <article class="game" data-modes="folk pvp" style="--card-color:#3b4b8c; --card-soft:#e6eaf8">
             <div class="game-top">
-              <div class="game-ic" aria-hidden="true"><span style="font-size:22px">&#128058;</span></div>
+              <div class="game-ic" aria-hidden="true"><span style="font-size:20px">&#128058;</span></div>
               <span class="game-no">17</span>
             </div>
             <h3>Ma Sói <span>Werewolf Online &amp; AI</span></h3>
             <p>9 lá bài Tarot Gothic 3D lật bài, 6–12 người chơi Online (chống gian lận RLS, 3 kênh chat, Voice Chat Mic/Loa) hoặc đấu AI.</p>
             <div class="tags"><span class="tag pvp">Online 6–12 Người</span><span class="tag learn">Voice Chat</span></div>
+          </article>
+
+          <article class="game" data-modes="folk" style="--card-color:#8b5cf6; --card-soft:#ede9fe">
+            <div class="game-top">
+              <div class="game-ic" aria-hidden="true"><span style="font-size:20px">&#127183;</span></div>
+              <span class="game-no">18</span>
+            </div>
+            <h3>UNO 4 Màu <span>Leo Hạng Elo</span></h3>
+            <p>Vào bàn miễn phí, đấu bài 4 màu (+2, +4, Đổi chiều) leo hạng Elo theo mùa và đua chuỗi thắng cùng bạn bè hoặc AI.</p>
+            <div class="tags"><span class="tag pvp">Leo Hạng Elo</span><span class="tag learn">AI &amp; Online</span></div>
+          </article>
+
+          <article class="game" data-modes="pvp" style="--card-color:#0284c7; --card-soft:#e0f2fe">
+            <div class="game-top">
+              <div class="game-ic" aria-hidden="true"><span style="font-size:20px">&#128674;</span></div>
+              <span class="game-no">19</span>
+            </div>
+            <h3>Bắn Tàu 10×10 <span>Battleship Naval</span></h3>
+            <p>Hạm đội 5 chiến hạm, nhịp radar 2 lượt rõ ràng cùng AI săn tàu theo chiến thuật Hunt-Target &amp; Parity.</p>
+            <div class="tags"><span class="tag">10×10 Radar</span><span class="tag pvp">5 Chiến Hạm</span></div>
+          </article>
+
+          <article class="game" data-modes="pvp" style="--card-color:#0f766e; --card-soft:#ccfbf1">
+            <div class="game-top">
+              <div class="game-ic" aria-hidden="true"><span style="font-size:20px">&#127075;</span></div>
+              <span class="game-no">20</span>
+            </div>
+            <h3>Dominoes <span>Quốc Tế 2–4 Người</span></h3>
+            <p>Bộ 28 quân Double-Six, kéo thả đặt quân trực quan vào Đầu Trái / Phải với hoạt ảnh tay cầm mượt mà.</p>
+            <div class="tags"><span class="tag">28 Quân</span><span class="tag pvp">2–4 Người</span></div>
+          </article>
+
+          <article class="game" data-modes="pvp" style="--card-color:#7c3aed; --card-soft:#ede9fe">
+            <div class="game-top">
+              <div class="game-ic" aria-hidden="true"><span style="font-size:20px">&#11088;</span></div>
+              <span class="game-no">21</span>
+            </div>
+            <h3>Cờ Nhảy <span>Chinese Checkers</span></h3>
+            <p>Bàn ngôi sao 6 cánh chuẩn 121 lỗ, nhảy chuỗi BFS liên hoàn qua nhiều bi để đưa đội hình về đích trước tiên.</p>
+            <div class="tags"><span class="tag">121 Lỗ</span><span class="tag pvp">Nhảy Chuỗi</span></div>
           </article>
         </div>
       </section>
@@ -500,6 +520,7 @@
       </div>
     </footer>
 
+    <script src="assets/js/go-stage.js"></script>
     <script src="assets/js/games-filter.js"></script>
     <script src="assets/js/releases-live.js"></script>
     <script src="assets/js/page-analytics.js"></script>

@@ -1,10 +1,9 @@
 /* responsive.css — breakpoints and reduced-motion rules (loaded last) */
 
 @media (max-width: 860px) {
-  .hero-inner { grid-template-columns: 1fr; gap: 36px; padding: 48px 0 64px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 32px; padding: 40px 0 44px; }
   .hero-art { order: -1; }
-  .hero-art svg { max-width: 300px; }
-  .games { grid-template-columns: repeat(2, 1fr); }
+  .go-board-frame { max-width: 310px; padding: 12px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .stat:nth-child(3) { border-left: none; }
   .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
@@ -16,7 +15,7 @@
 @media (max-width: 560px) {
   .topnav-link, .topnav-brand .brand-ver { display: none; }
   .btn-play-nav { padding: 8px 13px; font-size: 12.5px; }
-  .games, .feats, .steps, .roadmap-grid { grid-template-columns: 1fr; }
+  .feats, .steps, .roadmap-grid { grid-template-columns: 1fr; }
   .btn { width: 100%; }
   .hero-cta { flex-direction: column; align-items: stretch; }
   .rel-actions { flex-direction: column; align-items: stretch; }

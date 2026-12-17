@@ -1,61 +1,38 @@
-/* base.css — design tokens (light/dark), resets, shared layout primitives */
+/* base.css — Kỳ Thủ bản sáng design tokens, resets & layout primitives */
 
 button, [role="button"], select, summary, a.btn, a.chip { min-height: 2.25rem; }
 body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
 
 :root {
-  --bg: #f3f5f8;
-  --bg-deep: #e9edf3;
+  --bg: #f7fbf6;
+  --bg-deep: #edf6f0;
   --surface: #ffffff;
-  --surface-2: #eef1f6;
-  --ink: #141a26;
-  --muted: #5b6a80;
-  --faint: #8593a8;
-  --line: #d8dfea;
-  --line-strong: #c2cddc;
-  --gold: #b97d0a;
+  --surface-2: #edf6f1;
+  --ink: #16302b;
+  --ink-soft: #5c7268;
+  --muted: #5c7268;
+  --faint: #7c9388;
+  --line: #dcebe2;
+  --line-strong: #c1dbcd;
+  --accent: #20c58c;
+  --accent-dark: #12805c;
+  --mint: #e7f3ec;
+  --sky: #dff1fb;
+  --sun: #fff3d6;
+  --gold: #c4840c;
   --gold-bright: #f5b83d;
   --gold-ink: #1c1503;
-  --gold-soft: rgba(245, 184, 61, .14);
-  --emerald: #0c8a5f;
-  --emerald-bright: #10b981;
-  --emerald-soft: rgba(16, 185, 129, .12);
-  --board: #1a2233;
-  --board-line: #39445e;
-  --hero-bg: #0d1119;
-  --hero-ink: #f2f5fa;
-  --hero-muted: #a5b1c4;
-  --hero-line: #26314a;
-  --grid-line: rgba(15, 23, 42, .05);
-  --glow-gold: rgba(245, 184, 61, .09);
-  --glow-emerald: rgba(16, 185, 129, .07);
-  --shadow: 0 18px 44px rgba(20, 30, 52, .10);
-  --radius: 18px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0a0d13;
-    --bg-deep: #07090d;
-    --surface: #11151f;
-    --surface-2: #171d2b;
-    --ink: #edf1f7;
-    --muted: #9aa7ba;
-    --faint: #6d7b92;
-    --line: #232c3f;
-    --line-strong: #2f3a52;
-    --gold: #f5b83d;
-    --gold-soft: rgba(245, 184, 61, .12);
-    --emerald: #34d399;
-    --emerald-soft: rgba(52, 211, 153, .10);
-    --board: #151c2c;
-    --board-line: #333f5c;
-    --hero-bg: #0d1119;
-    --grid-line: rgba(38, 49, 74, .45);
-    --glow-gold: rgba(245, 184, 61, .08);
-    --glow-emerald: rgba(16, 185, 129, .065);
-    --shadow: 0 18px 44px rgba(0, 0, 0, .42);
-  }
+  --gold-soft: rgba(245, 184, 61, .18);
+  --emerald: #12805c;
+  --emerald-bright: #20c58c;
+  --emerald-soft: rgba(32, 197, 140, .15);
+  --hero-bg: #eefaf3;
+  --hero-ink: #16302b;
+  --hero-muted: #5c7268;
+  --hero-line: #cfe4d7;
+  --shadow: 0 14px 36px rgba(22, 48, 43, .08);
+  --radius: 16px;
+  --content-w: 1080px;
 }
 
 * { box-sizing: border-box; }
@@ -64,22 +41,17 @@ body {
   margin: 0;
   font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
   background-color: var(--bg);
-  background-image:
-    radial-gradient(ellipse 900px 520px at 14% 38%, var(--glow-gold), transparent 72%),
-    radial-gradient(ellipse 820px 520px at 88% 72%, var(--glow-emerald), transparent 72%),
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
-  background-attachment: fixed, fixed, scroll, scroll;
   color: var(--ink);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
-a { color: var(--emerald); }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--accent-dark); }
+.wrap { max-width: var(--content-w); margin: 0 auto; padding: 0 20px; }
 
-section.block { padding: 64px 0 8px; }
-.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
-h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 800; letter-spacing: -.015em; margin: 0; }
-.sec-sub { color: var(--muted); font-size: 14.5px; max-width: 62ch; margin: 6px 0 0; }
+main, .topnav, .hero, footer { position: relative; z-index: 1; }
+
+section.block { padding: 52px 0 8px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
+h2 { font-size: clamp(22px, 3vw, 26px); font-weight: 800; letter-spacing: -.015em; margin: 0; color: var(--ink); }
+.sec-sub { color: var(--ink-soft); font-size: 15px; max-width: 62ch; margin: 6px 0 0; }
