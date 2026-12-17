@@ -9,7 +9,7 @@
     <title>Luck Ran Out — AI Game Hub · Tải xuống</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/hero.css" />
     <link rel="stylesheet" href="assets/css/stats.css" />
@@ -31,16 +31,15 @@
     <nav class="topnav" aria-label="Điều hướng chính">
       <div class="wrap topnav-inner">
         <a class="topnav-brand" href="#top">
-          <span>Luck Ran <span class="brand-out">Out</span></span>
+          <span class="brand-seal" aria-hidden="true">棋</span>
+          <span>Kỳ Thủ <span class="brand-out">Hub</span></span>
           <span class="brand-ver">v0.15.0</span>
         </a>
         <div class="topnav-actions">
           <a class="topnav-link" href="#games">Trò chơi</a>
-          <a class="topnav-link" href="#releases">Tải xuống</a>
-          <a class="btn-play-nav" href="play.html">
-            <span class="live-dot" aria-hidden="true"></span>
-            🌐 Chơi ngay (Beta · Bot)
-          </a>
+          <a class="topnav-link" href="#releases">Phiên bản</a>
+          <a class="topnav-link" href="#roadmap">Lộ trình</a>
+          <a class="btn-play-nav" href="play.html">Chơi bản Web</a>
         </div>
       </div>
     </nav>
@@ -49,24 +48,26 @@
     <header class="hero" id="top">
       <div class="wrap hero-inner">
         <div>
-          <div class="hero-badges">
-            <span class="pill gold" id="hero-latest-badge"><span class="dot" style="background:var(--gold-bright)"></span>Phiên bản mới nhất: v0.15.0</span>
-            <span class="pill">21 Trò chơi tích hợp</span>
-            <span class="pill" id="hero-online-pill"><span class="dot"></span><b id="live-online-count" style="color:var(--hero-ink)">1</b>&nbsp;đang truy cập</span>
+          <div class="hero-eyebrow">
+            <span id="hero-latest-badge">Luck Ran Out · v0.15.0</span>
+            <span class="sep">/</span>
+            <span>21 bộ môn</span>
+            <span class="sep">/</span>
+            <span class="live-indicator" id="hero-online-pill"><i></i><b id="live-online-count">1</b> trực tuyến</span>
           </div>
-          <h1>Luck Ran<br /><span class="out">Out</span> — hết may<br />thì đấu trí.</h1>
+          <h1>Luck Ran Out —<br /><span class="out">hết may thì đấu trí.</span></h1>
           <p class="hero-sub">
-            Nền tảng giải trí &amp; đấu trí đa nền tảng với <strong>21 trò chơi</strong>: 11 bộ môn cờ chiến thuật AI Cao Thủ &amp; PvP 1vs1 (Cờ Vây, Cờ Vua Gothic 3D, Cờ Tướng 3D, Cờ Thú, Bắn Tàu, Dominoes, Cờ Nhảy),
-            5 game Trí tuệ / Puzzle và 5 game Dân gian &amp; Party (gồm <strong>Ma Sói Voice Chat &amp; UNO Leo Hạng Elo</strong>) —
-            gói gọn siêu nhẹ trên <strong>Windows, macOS, Linux &amp; Web</strong>.
+            Không gian cờ và trò chơi trí tuệ gói gọn trong một ứng dụng siêu nhẹ: <strong>11 bộ môn cờ chiến thuật</strong> (Cờ Vây, Cờ Vua, Cờ Tướng, Cờ Úp, Bắn Tàu, Dominoes, Cờ Nhảy),
+            5 trò chơi trí tuệ và 5 trò dân gian — gồm <strong>Ma Sói Voice Chat</strong> &amp; <strong>UNO leo hạng Elo</strong>.
           </p>
           <div class="hero-cta">
-            <a class="btn btn-play" href="play.html">
-              🌐 Chơi thử trên Web (Beta · Bot Only) →
-            </a>
             <a class="btn btn-gold" id="hero-download-btn" href="https://github.com/joker4389/luck-ran-out/releases/download/v0.15.0/LuckRanOut.exe">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
-              Tải Windows LuckRanOut.exe (v0.15.0)
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+              Tải Windows (.exe)
+            </a>
+            <a class="btn btn-play" href="play.html">
+              Chơi thử trên Web (Beta)
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </a>
           </div>
           <div class="hero-platforms" aria-label="Tải cho hệ điều hành khác">
@@ -85,45 +86,15 @@
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
-          <svg class="go-players-scene" viewBox="0 0 400 132" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bóng hai kỳ thủ đang đối đầu đánh cờ vây">
-            <!-- Ambient sun/mint glow behind players -->
-            <ellipse cx="200" cy="112" rx="140" ry="18" fill="rgba(32, 197, 140, 0.14)" />
-            <!-- Left player silhouette (Black) -->
-            <g class="player-left-body" fill="#16302b">
-              <circle cx="84" cy="40" r="17" />
-              <path d="M52 122 C52 84, 62 64, 86 64 C106 64, 114 78, 116 98 L112 122 Z" />
-              <!-- Seated legs -->
-              <path d="M44 122 C44 108, 66 104, 108 112 L114 122 Z" opacity="0.88" />
-            </g>
-            <!-- Left player reaching arm placing Black stone -->
-            <g class="player-left-arm">
-              <path d="M104 74 C124 78, 144 88, 166 96" stroke="#16302b" stroke-width="10" stroke-linecap="round" />
-              <circle cx="171" cy="98" r="5.5" fill="#111827" stroke="#20c58c" stroke-width="1.4" />
-            </g>
-
-            <!-- Right player silhouette (White) -->
-            <g class="player-right-body" fill="#1e4038">
-              <circle cx="316" cy="40" r="17" />
-              <path d="M348 122 C348 84, 338 64, 314 64 C294 64, 286 78, 284 98 L288 122 Z" />
-              <path d="M356 122 C356 108, 334 104, 292 112 L286 122 Z" opacity="0.88" />
-            </g>
-            <!-- Right player reaching arm placing White stone -->
-            <g class="player-right-arm">
-              <path d="M296 74 C276 78, 256 88, 234 96" stroke="#1e4038" stroke-width="10" stroke-linecap="round" />
-              <circle cx="229" cy="98" r="5.5" fill="#ffffff" stroke="#16302b" stroke-width="1.4" />
-            </g>
-
-            <!-- Mini Goban (Go table) & stone bowls between the two players -->
-            <rect x="150" y="102" width="100" height="16" rx="4" fill="#d9a152" stroke="#784b18" stroke-width="1.6" />
-            <rect x="158" y="118" width="10" height="9" rx="2" fill="#784b18" />
-            <rect x="232" y="118" width="10" height="9" rx="2" fill="#784b18" />
-            <!-- Go bowls -->
-            <ellipse cx="132" cy="116" rx="11" ry="6" fill="#5c3814" />
-            <ellipse cx="268" cy="116" rx="11" ry="6" fill="#5c3814" />
-            <!-- Floating subtle stones above table -->
-            <circle class="scene-float-stone" cx="186" cy="56" r="6" fill="#16302b" opacity="0.65" />
-            <circle class="scene-float-stone w" cx="216" cy="46" r="6" fill="#ffffff" stroke="#16302b" stroke-width="1.2" opacity="0.85" />
-          </svg>
+          <div class="go-players-wrap">
+            <img
+              class="go-players-art"
+              src="assets/img/go-players-hero.jpg"
+              alt="Tranh mực tàu hai kỳ thủ ngồi đối diện đánh cờ vây"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
           <div class="go-board-frame">
             <div class="go-board" role="img" aria-label="Bàn cờ vây 19×19 với các quân đen trắng đang đặt dần"></div>
           </div>
@@ -135,17 +106,17 @@
     <div class="wing-banners-row">
       <aside class="side-banner banner-go" aria-label="Cờ Vây">
         <span class="banner-stones" aria-hidden="true"></span>
-        <span class="banner-badge">● Chủ lực</span>
+        <span class="banner-badge">Cờ chiến thuật</span>
         <p class="banner-title">Cờ Vây</p>
-        <p class="banner-text">Đấu AI Cao Thủ, 6 bài nhập môn &amp; PvP 1vs1 trực tuyến.</p>
-        <a class="banner-btn" href="#games">Vào ván →</a>
+        <p class="banner-text">Bàn 19×19, 13×13, 9×9 kèm 6 bài nhập môn &amp; đấu PvP 1vs1.</p>
+        <a class="banner-btn" href="#games">Xem bộ môn</a>
       </aside>
       <aside class="side-banner banner-wolf" aria-label="Ma Sói Online">
         <span class="banner-moon" aria-hidden="true"></span>
-        <span class="banner-badge">🌙 Party Hot</span>
+        <span class="banner-badge">Chơi nhóm 6–12 người</span>
         <p class="banner-title">Ma Sói Online</p>
-        <p class="banner-text">6–12 người chơi, Voice Chat Mic/Loa &amp; 9 lá Tarot 3D.</p>
-        <a class="banner-btn" href="#games">Vào phòng →</a>
+        <p class="banner-text">9 lá Tarot Gothic 3D, Voice Chat trực tiếp &amp; chống gian lận.</p>
+        <a class="banner-btn" href="#games">Vào phòng</a>
       </aside>
     </div>
 
