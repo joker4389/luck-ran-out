@@ -163,7 +163,64 @@ h1 .out { color: var(--accent-dark); }
   background: rgba(22, 48, 43, .07); padding: 2px 6px; border-radius: 6px;
   color: var(--accent-dark);
 }
-.hero-art { display: flex; justify-content: center; align-items: center; }
+.hero-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Silhouettes of 2 Go players facing each other with reaching hand animation */
+.go-players-scene {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  margin-bottom: -14px;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 16px rgba(22, 48, 43, .12));
+}
+.player-left-body {
+  transform-origin: 85px 125px;
+  animation: player-breathe 5.2s ease-in-out infinite;
+}
+.player-right-body {
+  transform-origin: 315px 125px;
+  animation: player-breathe 5.6s ease-in-out infinite reverse;
+}
+.player-left-arm {
+  transform-origin: 106px 76px;
+  animation: place-stone-left 4.8s ease-in-out infinite;
+}
+.player-right-arm {
+  transform-origin: 294px 76px;
+  animation: place-stone-right 4.8s ease-in-out infinite;
+}
+.scene-float-stone {
+  animation: scene-stone-bob 3.6s ease-in-out infinite;
+}
+.scene-float-stone.w { animation-delay: -1.8s; }
+
+@keyframes player-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+@keyframes place-stone-left {
+  0%, 18% { transform: rotate(0deg); }
+  36%, 46% { transform: rotate(15deg) translate(6px, 4px); }
+  62%, 100% { transform: rotate(0deg); }
+}
+@keyframes place-stone-right {
+  0%, 55% { transform: rotate(0deg); }
+  74%, 84% { transform: rotate(-15deg) translate(-6px, 4px); }
+  98%, 100% { transform: rotate(0deg); }
+}
+@keyframes scene-stone-bob {
+  0%, 100% { transform: translateY(0); opacity: 0.72; }
+  50% { transform: translateY(-6px); opacity: 1; }
+}
 
 /* Animated 19x19 Go Board inside Hero */
 .go-board-frame {

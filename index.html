@@ -85,6 +85,45 @@
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
+          <svg class="go-players-scene" viewBox="0 0 400 132" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bóng hai kỳ thủ đang đối đầu đánh cờ vây">
+            <!-- Ambient sun/mint glow behind players -->
+            <ellipse cx="200" cy="112" rx="140" ry="18" fill="rgba(32, 197, 140, 0.14)" />
+            <!-- Left player silhouette (Black) -->
+            <g class="player-left-body" fill="#16302b">
+              <circle cx="84" cy="40" r="17" />
+              <path d="M52 122 C52 84, 62 64, 86 64 C106 64, 114 78, 116 98 L112 122 Z" />
+              <!-- Seated legs -->
+              <path d="M44 122 C44 108, 66 104, 108 112 L114 122 Z" opacity="0.88" />
+            </g>
+            <!-- Left player reaching arm placing Black stone -->
+            <g class="player-left-arm">
+              <path d="M104 74 C124 78, 144 88, 166 96" stroke="#16302b" stroke-width="10" stroke-linecap="round" />
+              <circle cx="171" cy="98" r="5.5" fill="#111827" stroke="#20c58c" stroke-width="1.4" />
+            </g>
+
+            <!-- Right player silhouette (White) -->
+            <g class="player-right-body" fill="#1e4038">
+              <circle cx="316" cy="40" r="17" />
+              <path d="M348 122 C348 84, 338 64, 314 64 C294 64, 286 78, 284 98 L288 122 Z" />
+              <path d="M356 122 C356 108, 334 104, 292 112 L286 122 Z" opacity="0.88" />
+            </g>
+            <!-- Right player reaching arm placing White stone -->
+            <g class="player-right-arm">
+              <path d="M296 74 C276 78, 256 88, 234 96" stroke="#1e4038" stroke-width="10" stroke-linecap="round" />
+              <circle cx="229" cy="98" r="5.5" fill="#ffffff" stroke="#16302b" stroke-width="1.4" />
+            </g>
+
+            <!-- Mini Goban (Go table) & stone bowls between the two players -->
+            <rect x="150" y="102" width="100" height="16" rx="4" fill="#d9a152" stroke="#784b18" stroke-width="1.6" />
+            <rect x="158" y="118" width="10" height="9" rx="2" fill="#784b18" />
+            <rect x="232" y="118" width="10" height="9" rx="2" fill="#784b18" />
+            <!-- Go bowls -->
+            <ellipse cx="132" cy="116" rx="11" ry="6" fill="#5c3814" />
+            <ellipse cx="268" cy="116" rx="11" ry="6" fill="#5c3814" />
+            <!-- Floating subtle stones above table -->
+            <circle class="scene-float-stone" cx="186" cy="56" r="6" fill="#16302b" opacity="0.65" />
+            <circle class="scene-float-stone w" cx="216" cy="46" r="6" fill="#ffffff" stroke="#16302b" stroke-width="1.2" opacity="0.85" />
+          </svg>
           <div class="go-board-frame">
             <div class="go-board" role="img" aria-label="Bàn cờ vây 19×19 với các quân đen trắng đang đặt dần"></div>
           </div>
@@ -93,18 +132,22 @@
     </header>
 
     <!-- ================= DUAL WING BANNERS ================= -->
-    <aside class="side-banner banner-go" aria-label="Cờ Vây">
-      <span class="banner-stones" aria-hidden="true"></span>
-      <p class="banner-title">Cờ Vây</p>
-      <p class="banner-text">Đấu AI &amp; PvP 1vs1</p>
-      <a class="banner-btn" href="#games">Vào ván</a>
-    </aside>
-    <aside class="side-banner banner-wolf" aria-label="Ma Sói Online">
-      <span class="banner-moon" aria-hidden="true"></span>
-      <p class="banner-title">Ma Sói Online</p>
-      <p class="banner-text">6–12 người chơi</p>
-      <a class="banner-btn" href="#games">Vào phòng</a>
-    </aside>
+    <div class="wing-banners-row">
+      <aside class="side-banner banner-go" aria-label="Cờ Vây">
+        <span class="banner-stones" aria-hidden="true"></span>
+        <span class="banner-badge">● Chủ lực</span>
+        <p class="banner-title">Cờ Vây</p>
+        <p class="banner-text">Đấu AI Cao Thủ, 6 bài nhập môn &amp; PvP 1vs1 trực tuyến.</p>
+        <a class="banner-btn" href="#games">Vào ván →</a>
+      </aside>
+      <aside class="side-banner banner-wolf" aria-label="Ma Sói Online">
+        <span class="banner-moon" aria-hidden="true"></span>
+        <span class="banner-badge">🌙 Party Hot</span>
+        <p class="banner-title">Ma Sói Online</p>
+        <p class="banner-text">6–12 người chơi, Voice Chat Mic/Loa &amp; 9 lá Tarot 3D.</p>
+        <a class="banner-btn" href="#games">Vào phòng →</a>
+      </aside>
+    </div>
 
     <main class="wrap">
       <!-- ================= STATS ================= -->

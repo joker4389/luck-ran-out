@@ -54,14 +54,34 @@
 }
 
 /* ================= DUAL WING BANNERS (GO & WEREWOLF) ================= */
+.wing-banners-row {
+  display: contents;
+}
 .side-banner {
   position: relative;
   z-index: 2;
   overflow: hidden;
   border-radius: var(--radius);
-  padding: 20px;
+  padding: 22px 18px;
   color: #fff;
-  box-shadow: 0 14px 32px rgba(22, 48, 43, .14);
+  box-shadow: 0 16px 36px rgba(22, 48, 43, .16);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.banner-badge {
+  align-self: flex-start;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .2);
+  border: 1px solid rgba(255, 255, 255, .28);
+  position: relative;
+  z-index: 1;
 }
 .banner-go {
   background:
@@ -74,94 +94,109 @@
 }
 .banner-moon {
   position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 42px;
-  height: 42px;
+  top: 18px;
+  right: 18px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   background: radial-gradient(circle at 38% 35%, #fff6cf, #f2c94c);
-  box-shadow: 0 0 24px rgba(242, 201, 76, .65);
+  box-shadow: 0 0 28px rgba(242, 201, 76, .7);
 }
 .banner-stones::before,
 .banner-stones::after {
   content: "";
   position: absolute;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   animation: stone-float 9s ease-in-out infinite;
 }
 .banner-stones::before {
-  top: 14px;
-  right: 44px;
+  top: 16px;
+  right: 48px;
   background: radial-gradient(circle at 35% 30%, #5a5a5a, #111);
 }
 .banner-stones::after {
-  top: 30px;
-  right: 14px;
+  top: 36px;
+  right: 16px;
   background: radial-gradient(circle at 35% 30%, #fff, #d9d9d9);
   animation-delay: -4s;
 }
-.banner-title { font-size: 20px; font-weight: 800; margin: 0 0 6px; position: relative; z-index: 1; }
-.banner-text { margin: 0 0 16px; opacity: 0.92; font-size: 13.5px; font-weight: 600; position: relative; z-index: 1; }
+.banner-title { font-size: 21px; font-weight: 900; line-height: 1.2; margin: 0; position: relative; z-index: 1; }
+.banner-text { margin: 0 0 8px; opacity: 0.92; font-size: 13px; line-height: 1.45; font-weight: 600; position: relative; z-index: 1; }
 .banner-btn {
-  display: inline-block;
-  padding: 8px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
   border-radius: 999px;
   background: #ffffff;
   color: var(--ink);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 13px;
   text-decoration: none;
   position: relative;
   z-index: 1;
   transition: transform .15s ease, box-shadow .15s ease;
 }
-.banner-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0, 0, 0, .18); }
+.banner-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0, 0, 0, .2); }
 
-/* Narrow screens (< 1240px): horizontal banners stacked below hero */
+/* Narrow screens (< 1240px): clean 2-column horizontal banner showcase below hero */
 @media (max-width: 1239px) {
+  .wing-banners-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    max-width: min(1080px, 100%);
+    margin: 18px auto 0;
+    padding: 0 20px;
+  }
   .side-banner {
-    margin: 12px auto;
-    max-width: calc(min(1080px, 100%) - 40px);
+    min-height: 148px;
+  }
+}
+@media (max-width: 640px) {
+  .wing-banners-row {
+    grid-template-columns: 1fr;
   }
 }
 
-/* Wide screens (>= 1240px): vertical floating banners in empty wings */
+/* Wide screens (>= 1240px): generous vertical wing banners with zero overlap */
 @media (min-width: 1240px) {
   :root {
-    --content-w: 1040px;
-    --banner-w: clamp(72px, calc((100vw - 1120px) / 2 - 36px), 156px);
+    --content-w: 900px;
+    --banner-w: clamp(148px, calc((100vw - 900px) / 2 - 28px), 210px);
   }
   .side-banner {
     position: fixed;
-    top: 50%;
+    top: 52%;
     transform: translateY(-50%);
     width: var(--banner-w);
-    min-height: 400px;
+    min-height: 360px;
     z-index: 40;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
   }
-  .banner-go { left: calc((100vw - var(--content-w)) / 2 - var(--banner-w) - 24px); }
-  .banner-wolf { right: calc((100vw - var(--content-w)) / 2 - var(--banner-w) - 24px); }
-  .banner-text { writing-mode: vertical-rl; }
+  .banner-go { left: calc((100vw - var(--content-w)) / 2 - var(--banner-w) - 18px); }
+  .banner-wolf { right: calc((100vw - var(--content-w)) / 2 - var(--banner-w) - 18px); }
 }
 
-@media (min-width: 1240px) and (max-width: 1399px) {
-  .side-banner { padding: 14px 10px; }
-  .banner-title { font-size: 17px; }
-  .banner-btn { padding: 6px 10px; font-size: 12px; text-align: center; }
+@media (min-width: 1440px) {
+  :root {
+    --content-w: 980px;
+    --banner-w: clamp(185px, calc((100vw - 980px) / 2 - 32px), 220px);
+  }
 }
 
-@media (min-width: 1500px) {
-  :root { --content-w: 1120px; }
+@media (min-width: 1640px) {
+  :root {
+    --content-w: 1080px;
+    --banner-w: 224px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .go-bg-grid, .bg-stone, .bg-ripple, .go-stone, .go-stone.last::after,
-  .banner-stones::before, .banner-stones::after {
+  .banner-stones::before, .banner-stones::after,
+  .player-left-body, .player-right-body, .player-left-arm, .player-right-arm, .scene-float-stone {
     animation: none !important;
   }
   .go-stone { transform: translate(-50%, -50%) scale(1); }
